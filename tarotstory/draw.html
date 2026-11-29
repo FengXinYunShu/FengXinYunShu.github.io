@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#100e0c">
+<title>七牌阵 · 真随机抽牌</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#100e0c; --panel:#1b1714; --panel2:#221c17;
+  --gold:#c9a227; --gold-soft:#e3c877;
+  --text:#eee6d9; --muted:#9c9081; --line:#3a3026;
+  --w0:120px; --h0:210px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 70% at 50% -10%, #2a2017 0%, #14100d 45%, #0c0a09 78%);
+  color:var(--text);min-height:100vh;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+[hidden]{display:none!important}
+
+/* ---------------- 通用按钮 ---------------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 30px;border-radius:3px;letter-spacing:4px;font-size:14px;
+  border:1px solid var(--line);background:#191512;color:var(--muted);
+  transition:.25s ease;user-select:none;
+}
+.btn.primary{
+  border-color:var(--gold);color:var(--gold-soft);background:linear-gradient(180deg,#241d13,#1a1510);
+  box-shadow:0 0 0 rgba(201,162,39,0);letter-spacing:5px;
+}
+.btn.primary:active{transform:scale(.97)}
+@media(hover:hover){.btn.primary:hover{box-shadow:0 0 22px rgba(201,162,39,.28);color:#f3dfa4}}
+.btn:disabled{opacity:.35;pointer-events:none}
+
+/* ---------------- 一 · 起念 ---------------- */
+#s-intro{
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:32px 24px 48px;text-align:center;gap:0;
+}
+.sigil{
+  width:74px;height:74px;border:1px solid rgba(201,162,39,.35);border-radius:50%;
+  display:grid;place-items:center;color:var(--gold);font-size:26px;
+  margin-bottom:26px;position:relative;
+  animation:breathe 5.2s ease-in-out infinite;
+}
+.sigil::after{
+  content:"";position:absolute;inset:-11px;border-radius:50%;
+  border:1px solid rgba(201,162,39,.12);
+}
+@keyframes breathe{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 rgba(201,162,39,0)}
+  50%{transform:scale(1.055);box-shadow:0 0 34px rgba(201,162,39,.16)}
+}
+#s-intro h1{
+  margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:clamp(28px,8vw,40px);font-weight:600;letter-spacing:12px;
+  color:var(--gold-soft);text-indent:12px;
+  text-shadow:0 2px 24px rgba(201,162,39,.22);
+}
+#s-intro .sub{margin-top:10px;color:#7d7367;font-size:11px;letter-spacing:3px;text-transform:uppercase}
+#s-intro .lead{
+  max-width:330px;margin:30px auto 0;color:#b0a491;font-size:13.5px;line-height:2.1;
+  letter-spacing:.4px;
+}
+.estate{
+  margin:30px 0 24px;font-size:11px;letter-spacing:1.6px;color:#6f6659;
+  display:flex;align-items:center;gap:8px;justify-content:center;
+}
+.estate .dot{width:5px;height:5px;border-radius:50%;background:#4a4136;transition:.3s}
+.estate.ok .dot{background:#5fa85f;box-shadow:0 0 8px rgba(95,168,95,.7)}
+.estate.warn .dot{background:#b98a3e}
+
+/* ---------------- 二 · 选牌 ---------------- */
+#s-pick{padding:0 0 40px}
+.pickbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(16,14,12,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:11px 16px 9px;
+}
+.pickbar .row{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:1px}
+.pickbar .cnt{color:var(--muted)}
+.pickbar .cnt b{color:var(--gold-soft);font-size:15px;margin:0 1px}
+.pickbar .hint{color:#6f6659;font-size:11px}
+.tray{display:flex;gap:6px;margin-top:9px;justify-content:center}
+.slot{
+  width:30px;height:52px;border-radius:3px;border:1px dashed #362d24;
+  background:#141110;position:relative;flex:0 0 auto;
+  transition:.3s cubic-bezier(.2,.9,.3,1.3);
+}
+.slot.filled{
+  border-style:solid;border-color:rgba(201,162,39,.5);
+  background:#0d0b09 url("images/RWS_Tarot_1910_-_000_back.jpg") center/cover;
+  transform:translateY(-3px);
+}
+.slot .n{
+  position:absolute;bottom:-15px;left:0;right:0;text-align:center;
+  font-size:9px;color:#5d5449;
+}
+.spread{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));
+  gap:9px 7px;padding:18px 16px 0;max-width:720px;margin:0 auto;
+}
+.bk{
+  aspect-ratio:1100/1920;border-radius:2.5px;padding:0;display:block;
+  background:#0d0b09 url("images/RWS_Tarot_1910_-_000_back.jpg") center/cover;
+  border:1px solid #241d16;position:relative;
+  transition:transform .18s ease,opacity .3s ease,box-shadow .18s ease;
+  will-change:transform;
+}
+.bk:active{box-shadow:0 0 0 2px rgba(201,162,39,.55)}
+.bk.taken{
+  opacity:.14;pointer-events:none;transform:scale(.9)!important;
+  box-shadow:none;
+}
+.bk.taken::after{
+  content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+  color:var(--gold);font-size:14px;
+}
+.pickdone{text-align:center;padding:26px 20px 0;color:var(--gold-soft);font-size:13px;letter-spacing:3px;animation:fadein .6s}
+
+/* ---------------- 三 · 牌阵 ---------------- */
+#s-stage{
+  display:flex;flex-direction:column;align-items:center;
+  padding:14px 12px 30px;min-height:100svh;
+}
+.stage{
+  position:relative;width:min(92vw,470px);aspect-ratio:1/1.02;
+  margin:4px auto 0;
+}
+.pc{
+  position:absolute;left:0;top:0;width:var(--w0);height:var(--h0);
+  transform-origin:50% 50%;
+  transition:transform .95s cubic-bezier(.2,.85,.25,1);
+  will-change:transform;
+}
+.fi{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transition:transform .75s cubic-bezier(.45,.05,.2,1);
+}
+.fi.on{transform:rotateY(180deg)}
+.f{
+  position:absolute;inset:0;border-radius:5px;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 8px 22px rgba(0,0,0,.62),0 0 0 1px rgba(0,0,0,.5);
+}
+.f.back{background:#0d0b09 url("images/RWS_Tarot_1910_-_000_back.jpg") center/cover}
+.f.front{transform:rotateY(180deg);background:#0a0908}
+.f.front img{width:100%;height:100%;object-fit:cover;display:block}
+.pc.center .f{box-shadow:0 0 34px rgba(201,162,39,.2),0 10px 30px rgba(0,0,0,.7),0 0 0 1px rgba(201,162,39,.3)}
+.pc.lit .f{animation:lit 2.4s ease-out}
+@keyframes lit{
+  0%{box-shadow:0 0 0 rgba(201,162,39,0),0 8px 22px rgba(0,0,0,.6)}
+  35%{box-shadow:0 0 42px rgba(227,200,119,.75),0 8px 22px rgba(0,0,0,.6)}
+  100%{box-shadow:0 0 22px rgba(201,162,39,.22),0 8px 22px rgba(0,0,0,.6)}
+}
+.halo{
+  position:absolute;left:50%;top:50%;border:1px solid rgba(201,162,39,.14);
+  border-radius:50%;transform:translate(-50%,-50%) scale(.92);
+  pointer-events:none;opacity:0;transition:opacity .9s ease,transform .9s ease;
+  box-shadow:inset 0 0 70px rgba(201,162,39,.05);
+}
+.halo.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media(min-width:820px){
+  .stage{width:min(88vw,560px)}
+  .result{width:min(88vw,560px)}
+  .proof{width:min(88vw,560px)}
+}
+.caption{
+  min-height:20px;margin:12px 0 0;font-size:11.5px;letter-spacing:2px;color:#8a7f70;
+  text-align:center;transition:opacity .4s;
+}
+.actions{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+
+/* 结果清单 */
+.result{width:min(92vw,470px);margin:26px auto 0;display:flex;flex-direction:column;gap:9px}
+.ritem{
+  display:flex;gap:12px;align-items:flex-start;padding:10px 12px;
+  background:linear-gradient(180deg,#1b1714,#171310);border:1px solid #2b241c;border-radius:6px;
+  animation:fadein .5s backwards;
+}
+.ritem img{width:44px;border-radius:3px;flex:0 0 auto;display:block}
+.ritem .meta{flex:1;min-width:0}
+.ritem .top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.ritem .tag{
+  font-size:9.5px;letter-spacing:1px;color:#8d8272;border:1px solid #3a3026;
+  padding:1px 5px;border-radius:2px;
+}
+.ritem .cn{font-size:14px;color:var(--gold-soft);letter-spacing:1px}
+.ritem .en{font-size:10px;color:#7d7367;letter-spacing:.5px}
+.ritem .ori{font-size:10px;margin-left:auto;letter-spacing:1px}
+.ritem .ori.up{color:#7fa87f}
+.ritem .ori.rev{color:#b5766b}
+.ritem .txt{margin-top:5px;font-size:11.5px;line-height:1.75;color:#a2978a}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.proof{
+  width:min(92vw,470px);margin:22px auto 0;font-size:10.5px;color:#5f574c;
+  line-height:1.9;word-break:break-all;text-align:center;letter-spacing:.5px;
+}
+.proof b{color:#8a7f70;font-weight:400}
+
+/* ---------------- 轻提示 ---------------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px);z-index:200;max-width:min(88vw,420px);
+  background:rgba(32,26,20,.97);border:1px solid rgba(201,162,39,.35);border-radius:6px;
+  padding:13px 18px;color:#d9cfbe;font-size:12.5px;line-height:1.7;letter-spacing:.5px;
+  opacity:0;pointer-events:none;transition:.3s ease;text-align:center;
+  box-shadow:0 10px 34px rgba(0,0,0,.6);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------------- 弹层 ---------------- */
+.modal{
+  position:fixed;inset:0;z-index:100;background:rgba(6,5,4,.94);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:18px;gap:14px;overflow:auto;
+}
+.modal[hidden]{display:none}
+.modal img{
+  max-width:min(92vw,480px);max-height:66svh;border-radius:4px;
+  box-shadow:0 18px 50px rgba(0,0,0,.8);
+}
+.modal .mbar{display:flex;gap:10px}
+.modal .mbar .btn{padding:11px 22px;font-size:12.5px;letter-spacing:2px}
+.modal .mhint{color:#7d7367;font-size:11px;letter-spacing:1px;text-align:center;margin:0}
+</style>
+</head>
+<body>
+
+<!-- ============ 一 · 起念 ============ -->
+<section id="s-intro" class="phase">
+  <div class="sigil">✧</div>
+  <h1>七牌阵</h1>
+  <div class="sub">Sevenfold Spread</div>
+  <p class="lead">
+    静心片刻。<br>
+    把要问的事想清楚，不要急着说话。<br>
+    由真随机数洗过七十八张，<br>
+    再由你亲自点选七张。
+  </p>
+  <div id="estate" class="estate"><span class="dot"></span><span id="estateTxt">随机源 · 待接入</span></div>
+  <button id="btnShuffle" class="btn primary">洗　牌</button>
+</section>
+
+<!-- ============ 二 · 选牌 ============ -->
+<section id="s-pick" class="phase" hidden>
+  <div class="pickbar">
+    <div class="row">
+      <span class="cnt">已取 <b id="pickCount">0</b> / 7</span>
+      <span class="hint" id="pickHint">点任意牌背，凭直觉</span>
+    </div>
+    <div class="tray" id="tray"></div>
+  </div>
+  <div class="spread" id="spread"></div>
+  <div id="pickDone" class="pickdone" hidden>七张已定 · 正在成阵</div>
+</section>
+
+<!-- ============ 三 · 牌阵 ============ -->
+<section id="s-stage" class="phase" hidden>
+  <div class="stage" id="stage"></div>
+  <div class="caption" id="caption"></div>
+  <div class="actions">
+    <button id="btnForm" class="btn primary" hidden>成　阵</button>
+    <button id="btnExport" class="btn primary" hidden>保存图片</button>
+    <button id="btnHtml" class="btn primary" hidden>保存网页</button>
+    <button id="btnAgain" class="btn ghost" hidden>重新抽牌</button>
+  </div>
+  <div class="result" id="result"></div>
+  <div class="proof" id="proof"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============ 图片弹层 ============ -->
+<div class="modal" id="modal" hidden>
+  <img id="mimg" alt="牌阵图">
+  <div class="mbar">
+    <a id="mdl" class="btn primary" download>下载图片</a>
+    <button id="mclose" class="btn">关闭</button>
+  </div>
+  <p class="mhint">手机若未自动保存，长按上方图片可存入相册</p>
+</div>
+
+<script src="cards-data.js"></script>
+<script>
+"use strict";
+
+/* =========================================================
+   1. SHA-256（纯 JS，确保 http 环境也能用，不依赖 crypto.subtle）
+   ========================================================= */
+const SHA256 = (function () {
+  const K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+  return function sha256(bytes) {
+    const l = bytes.length;
+    const total = ((l + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(total);
+    buf.set(bytes);
+    buf[l] = 0x80;
+    const dv = new DataView(buf.buffer);
+    const bits = l * 8;
+    dv.setUint32(total - 8, Math.floor(bits / 4294967296), false);
+    dv.setUint32(total - 4, bits >>> 0, false);
+
+    const H = new Uint32Array([
+      0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+    ]);
+    const w = new Uint32Array(64);
+
+    for (let off = 0; off < total; off += 64) {
+      for (let t = 0; t < 16; t++) w[t] = dv.getUint32(off + t * 4, false);
+      for (let t = 16; t < 64; t++) {
+        const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+      }
+      let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (let t = 0; t < 64; t++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+      H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+      H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    const out = new Uint8Array(32);
+    const odv = new DataView(out.buffer);
+    for (let i = 0; i < 8; i++) odv.setUint32(i * 4, H[i], false);
+    return out;
+  };
+})();
+
+function hex(bytes) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i++) s += bytes[i].toString(16).padStart(2, '0');
+  return s;
+}
+function hexToBytes(h) {
+  const out = new Uint8Array(h.length >> 1);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(h.substr(i * 2, 2), 16);
+  return out;
+}
+function concatBytes(list) {
+  let n = 0;
+  for (const a of list) n += a.length;
+  const out = new Uint8Array(n);
+  let p = 0;
+  for (const a of list) { out.set(a, p); p += a.length; }
+  return out;
+}
+
+/* =========================================================
+   2. 确定性伪随机（以种子做 SHA-256 哈希链，可复现）
+   ========================================================= */
+class Drbg {
+  constructor(seed) {
+    this.seed = seed;
+    this.ctr = 0;
+    this.buf = null;
+    this.pos = 32;
+  }
+  _next() {
+    const cb = new Uint8Array(4);
+    new DataView(cb.buffer).setUint32(0, this.ctr++, false);
+    this.buf = SHA256(concatBytes([this.seed, cb]));
+    this.pos = 0;
+  }
+  bytes(n) {
+    const out = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      if (this.pos >= 32) this._next();
+      out[i] = this.buf[this.pos++];
+    }
+    return out;
+  }
+  u32() {
+    const b = this.bytes(4);
+    return ((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]) >>> 0;
+  }
+  /** 无偏均匀整数 [0, n) —— 拒绝采样，避免取模偏差 */
+  int(n) {
+    const limit = Math.floor(4294967296 / n) * n;
+    let x;
+    do { x = this.u32(); } while (x >= limit);
+    return x % n;
+  }
+}
+
+/* =========================================================
+   3. 熵源：drand 信标 → random.org → 本地 CSPRNG
+   ========================================================= */
+const DRAND_URL = 'https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/latest';
+let pointerEntropy = 0;
+
+document.addEventListener('pointermove', e => {
+  pointerEntropy = (pointerEntropy * 31 + (e.clientX | 0) * 7 + (e.clientY | 0) * 13) >>> 0;
+}, { passive: true });
+document.addEventListener('touchstart', e => {
+  const t = e.touches[0];
+  if (t) pointerEntropy = (pointerEntropy * 31 + (t.clientX | 0) * 7 + (t.clientY | 0) * 13) >>> 0;
+}, { passive: true });
+
+function fetchT(url, ms) {
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), ms);
+  return fetch(url, { signal: ac.signal, cache: 'no-store' })
+    .finally(() => clearTimeout(timer));
+}
+
+async function gatherEntropy() {
+  const parts = [];
+  const local = new Uint8Array(32);
+  crypto.getRandomValues(local);          // 本地 CSPRNG，永远参与
+  parts.push(local);
+
+  let src = 'local', round = null;
+  try {
+    const r = await fetchT(DRAND_URL, 5000);
+    if (!r.ok) throw new Error('http');
+    const j = await r.json();
+    parts.push(hexToBytes(j.randomness));
+    parts.push(new TextEncoder().encode('drand|' + j.round + '|' + j.signature));
+    src = 'drand';
+    round = j.round;
+  } catch (e1) {
+    try {
+      const r = await fetchT(
+        'https://www.random.org/integers/?num=32&min=0&max=255&col=1&base=10&format=plain&rnd=new',
+        5000
+      );
+      if (!r.ok) throw new Error('http');
+      parts.push(new TextEncoder().encode('random.org|' + (await r.text())));
+      src = 'random.org';
+    } catch (e2) {
+      src = 'local';
+    }
+  }
+
+  parts.push(new TextEncoder().encode([
+    Date.now(), performance.now(),
+    navigator.userAgent, screen.width + 'x' + screen.height,
+    devicePixelRatio, pointerEntropy
+  ].join('|')));
+
+  return { pool: concatBytes(parts), src, round };
+}
+
+/* =========================================================
+   4. 状态
+   ========================================================= */
+const CARDS = window.TAROT_CARDS;
+const BACK_IMG = 'images/RWS_Tarot_1910_-_000_back.jpg';
+const TOTAL_PICK = 7;
+
+/* 牌阵几何比例（相对舞台宽度 S），网页与导出图共用 */
+const GEO = {
+  ringR: 0.345,      // 外环半径
+  ringScale: 0.78,   // 外环牌缩放
+  centerY: 0.505,    // 环心纵向位置
+  rowScale: 0.60,    // 上六排缩放
+  rowY: 0.30,        // 上六排纵向位置
+  centerRowY: 0.745  // 上六下一时下方牌的位置
+};
+
+const state = {
+  deck: [],            // 洗牌后的 78 张（索引 → CARDS 下标）
+  picks: [],           // { pos, card, time }
+  seedHex: '',
+  hash8: '',
+  src: '',
+  round: null,
+  ringStart: 0,
+  ringDir: 1,
+  reversed: [],        // 7 个布尔
+  formed: false
+};
+
+const $ = s => document.querySelector(s);
+
+let toastTimer = null;
+function toast(msg, ms = 4200) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), ms);
+}
+
+// 本地双击打开时，浏览器会把本地图片视为跨域，canvas 无法导出
+const IS_FILE = location.protocol === 'file:';
+if (IS_FILE) {
+  const tip = document.createElement('p');
+  tip.style.cssText = 'margin:16px 0 0;font-size:11px;color:#7a6f61;line-height:1.8;letter-spacing:.5px';
+  tip.innerHTML = '本地文件模式：抽牌与成阵可用<br>导出图片需通过 http(s) 访问';
+  $('#s-intro').appendChild(tip);
+}
+
+/* =========================================================
+   5. 洗牌
+   ========================================================= */
+function buildDraw(pool) {
+  const seed = SHA256(pool);
+  const drbg = new Drbg(seed);
+
+  const deck = Array.from({ length: 78 }, (_, i) => i);
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = drbg.int(i + 1);
+    const t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+  }
+  // 环阵参数与正逆位，在洗牌瞬间即已确定
+  return {
+    seed,
+    deck,
+    ringStart: drbg.int(6),
+    ringDir: drbg.int(2) === 0 ? 1 : -1,
+    reversed: Array.from({ length: TOTAL_PICK }, () => drbg.int(2) === 1)
+  };
+}
+
+$('#btnShuffle').addEventListener('click', async () => {
+  const btn = $('#btnShuffle');
+  const estate = $('#estate');
+  const txt = $('#estateTxt');
+  btn.disabled = true;
+  estate.className = 'estate';
+  txt.textContent = '正在接入随机源…';
+
+  const ent = await gatherEntropy();
+  const d = buildDraw(ent.pool);
+
+  state.deck = d.deck;
+  state.seedHex = hex(d.seed);
+  state.hash8 = state.seedHex.slice(0, 8).toUpperCase();
+  state.ringStart = d.ringStart;
+  state.ringDir = d.ringDir;
+  state.reversed = d.reversed;
+  state.src = ent.src;
+  state.round = ent.round;
+
+  estate.className = 'estate ' + (ent.src === 'local' ? 'warn' : 'ok');
+  txt.textContent = ent.src === 'drand'
+    ? '随机源 · drand 分布式信标 #' + ent.round
+    : ent.src === 'random.org'
+      ? '随机源 · random.org 大气噪声'
+      : '随机源 · 本地加密随机数';
+
+  btn.textContent = '已洗牌';
+  setTimeout(() => { startPick(); }, 420);
+});
+
+/* =========================================================
+   6. 选牌
+   ========================================================= */
+function startPick() {
+  $('#s-intro').hidden = true;
+  $('#s-pick').hidden = false;
+  window.scrollTo(0, 0);
+
+  const tray = $('#tray');
+  tray.innerHTML = '';
+  for (let i = 0; i < TOTAL_PICK; i++) {
+    const s = document.createElement('div');
+    s.className = 'slot';
+    tray.appendChild(s);
+  }
+
+  const spread = $('#spread');
+  spread.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 78; i++) {
+    const b = document.createElement('button');
+    b.className = 'bk';
+    b.type = 'button';
+    b.dataset.pos = i;
+    // 均匀铺开的手感：极轻微倾斜，仅视觉，不影响随机
+    const tilt = ((i * 37) % 7 - 3) * 0.55;
+    b.style.transform = 'rotate(' + tilt + 'deg)';
+    b.addEventListener('click', onPick);
+    frag.appendChild(b);
+  }
+  spread.appendChild(frag);
+}
+
+function onPick(ev) {
+  const el = ev.currentTarget;
+  if (state.picks.length >= TOTAL_PICK || el.classList.contains('taken')) return;
+
+  el.classList.add('taken');
+  const pos = +el.dataset.pos;
+  const cardIdx = state.deck[pos];
+  const now = Date.now();
+
+  state.picks.push({ pos, card: cardIdx, time: now });
+
+  const slots = document.querySelectorAll('.slot');
+  const s = slots[state.picks.length - 1];
+  if (s) s.classList.add('filled');
+  $('#pickCount').textContent = state.picks.length;
+
+  if (navigator.vibrate) navigator.vibrate(8);
+
+  if (state.picks.length === TOTAL_PICK) {
+    $('#pickHint').textContent = '七张已取';
+    $('#pickDone').hidden = false;
+    setTimeout(goStage, 700);
+  }
+}
+
+/* =========================================================
+   7. 牌阵舞台
+   ========================================================= */
+let stageEl, stageW, stageH, cardEls = [];
+
+function goStage() {
+  $('#s-pick').hidden = true;
+  $('#s-stage').hidden = false;
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => buildStage());
+}
+
+function buildStage() {
+  stageEl = $('#stage');
+  stageEl.innerHTML = '';
+  stageW = stageEl.clientWidth;
+  stageH = stageEl.clientHeight;
+
+  const S = stageW;
+  const W0 = S * 0.192;
+  const H0 = W0 * 1920 / 1100;
+  stageEl.style.setProperty('--w0', W0 + 'px');
+  stageEl.style.setProperty('--h0', H0 + 'px');
+
+  const rec = state.picks;
+
+  // 环线（成阵时浮现）
+  const halo = document.createElement('div');
+  halo.className = 'halo';
+  halo.id = 'halo';
+  stageEl.appendChild(halo);
+
+  cardEls = rec.map((p, i) => {
+    const card = CARDS[p.card];
+    const pc = document.createElement('div');
+    pc.className = 'pc' + (i === 6 ? ' center' : '');
+    pc.innerHTML =
+      '<div class="fi">' +
+        '<div class="f back"></div>' +
+        '<div class="f front"><img alt="" src="images/' + card.file + '"></div>' +
+      '</div>';
+    stageEl.appendChild(pc);
+    return pc;
+  });
+
+  // 初始：上六下一
+  const row = rowLayout(S, W0);
+  for (let i = 0; i < 6; i++) place(cardEls[i], row[i].x, row[i].y, row[i].s, 0);
+  const c = centerLayout(S);
+  place(cardEls[6], c.x, c.y, c.s, 0);
+
+  $('#caption').textContent = '上六下一';
+
+  // 依次翻牌
+  let k = 0;
+  const flipNext = () => {
+    if (k >= 7) {
+      $('#btnForm').hidden = false;
+      $('#caption').textContent = '牌面已定 · 待成阵';
+      return;
+    }
+    cardEls[k].querySelector('.fi').classList.add('on');
+    // 逆位：把牌面图像倒转
+    if (state.reversed[k]) {
+      const img = cardEls[k].querySelector('.front img');
+      img.style.transform = 'rotate(180deg)';
+      img.style.transformOrigin = '50% 50%';
+    }
+    k++;
+    setTimeout(flipNext, 140);
+  };
+  setTimeout(flipNext, 380);
+}
+
+function place(el, x, y, s, rot) {
+  el.style.transform =
+    'translate(-50%,-50%) translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg) scale(' + s + ')';
+}
+
+function rowLayout(S, W0) {
+  const w = W0 * GEO.rowScale;
+  const gap = S * 0.013;
+  const total = 6 * w + 5 * gap;
+  const y = S * GEO.rowY;
+  const x0 = S / 2 - total / 2 + w / 2;
+  return Array.from({ length: 6 }, (_, i) => ({ x: x0 + i * (w + gap), y, s: GEO.rowScale }));
+}
+
+function centerLayout(S) {
+  return { x: S / 2, y: S * GEO.centerRowY, s: 1 };
+}
+
+function ringPos(S, slot) {
+  const R = S * GEO.ringR;
+  const ang = (-90 + slot * 60) * Math.PI / 180;
+  return {
+    x: S / 2 + R * Math.cos(ang),
+    y: S * GEO.centerY + R * Math.sin(ang),
+    rot: 0                 // 竖放：不随角度旋转，正逆位一眼可辨
+  };
+}
+
+/* =========================================================
+   8. 成阵
+   ========================================================= */
+$('#btnForm').addEventListener('click', () => {
+  $('#btnForm').hidden = true;
+  formRing();
+});
+
+function formRing() {
+  const S = stageW;
+  const slots = [];
+  for (let k = 0; k < 6; k++) {
+    slots.push(((state.ringStart + k * state.ringDir) % 6 + 6) % 6);
+  }
+
+  const dirTxt = state.ringDir === 1 ? '顺时针' : '逆时针';
+  $('#caption').textContent = dirTxt + ' · 自第 ' + (state.ringStart + 1) + ' 位起';
+
+  for (let k = 0; k < 6; k++) {
+    const p = ringPos(S, slots[k]);
+    place(cardEls[k], p.x, p.y, GEO.ringScale, p.rot);
+  }
+
+  const halo = document.getElementById('halo');
+  const d2 = S * GEO.ringR * 2;
+  halo.style.width = d2 + 'px';
+  halo.style.height = d2 + 'px';
+  halo.style.left = (S / 2) + 'px';
+  halo.style.top = (S * GEO.centerY) + 'px';
+  halo.classList.add('on');
+
+  // 第七张归位环心（逆位已在翻牌时由牌面自身倒转，此处不再叠加）
+  place(cardEls[6], S / 2, S * GEO.centerY, 1, 0);
+
+  // 中心牌随后亮起
+  setTimeout(() => {
+    $('#caption').textContent = '阵成';
+    cardEls[6].classList.add('lit');
+    state.formed = true;
+    setTimeout(() => {
+      $('#btnExport').hidden = false;
+      $('#btnHtml').hidden = false;
+      $('#btnAgain').hidden = false;
+      renderResult();
+      renderProof();
+    }, 900);
+  }, 1050);
+}
+
+/* =========================================================
+   9. 结果清单
+   ========================================================= */
+function renderResult() {
+  const box = $('#result');
+  box.innerHTML = '';
+  const slotOf = [];
+  for (let k = 0; k < 6; k++) {
+    slotOf.push(((state.ringStart + k * state.ringDir) % 6 + 6) % 6);
+  }
+
+  state.picks.forEach((p, i) => {
+    const c = CARDS[p.card];
+    const rev = state.reversed[i];
+    const label = i === 6 ? '中心 · 第七' : ('第 ' + (i + 1) + ' · 外环' + (slotOf[i] + 1));
+    const d = document.createElement('div');
+    d.className = 'ritem';
+    d.style.animationDelay = (i * 60) + 'ms';
+    d.innerHTML =
+      '<img src="images/thumb/' + c.file + '" alt="">' +
+      '<div class="meta">' +
+        '<div class="top">' +
+          '<span class="tag">' + label + '</span>' +
+          '<span class="cn">' + c.cn + '</span>' +
+          '<span class="en">' + c.en + '</span>' +
+          '<span class="ori ' + (rev ? 'rev' : 'up') + '">' + (rev ? '逆位' : '正位') + '</span>' +
+        '</div>' +
+        '<div class="txt">' + (rev ? c.rev : c.up) + '</div>' +
+      '</div>';
+    box.appendChild(d);
+  });
+}
+
+function renderProof() {
+  const t = state.picks[state.picks.length - 1].time;
+  $('#proof').innerHTML =
+    '时间 <b>' + fmtTime(t) + '</b>　随机码 <b>' + state.hash8 + '</b><br>' +
+    '取牌位置 <b>' + state.picks.map(p => String(p.pos + 1).padStart(2, '0')).join(' · ') + '</b><br>' +
+    '种子 <b>' + state.seedHex.slice(0, 32) + '…</b>';
+}
+
+/* =========================================================
+   10. 导出图片
+   ========================================================= */
+function fmtTime(ts) {
+  const d = new Date(ts);
+  const p = (n, w = 2) => String(n).padStart(w, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+    ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) +
+    '.' + p(d.getMilliseconds(), 3);
+}
+
+function loadImg(src) {
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => rej(new Error('load fail ' + src));
+    im.src = src;
+  });
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+async function buildImage() {
+  const W = 1240, H = 1780;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+
+  // 背景
+  const g = ctx.createRadialGradient(W / 2, 560, 60, W / 2, 900, 1250);
+  g.addColorStop(0, '#241c14');
+  g.addColorStop(.45, '#15110e');
+  g.addColorStop(1, '#0a0908');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // 细微星点
+  const drbg = new Drbg(SHA256(new TextEncoder().encode(state.seedHex + '|stars')));
+  ctx.save();
+  for (let i = 0; i < 160; i++) {
+    const x = drbg.int(W), y = drbg.int(H);
+    ctx.globalAlpha = 0.05 + drbg.int(18) / 100;
+    ctx.fillStyle = '#e3c877';
+    ctx.fillRect(x, y, 1.6, 1.6);
+  }
+  ctx.restore();
+
+  // 标题
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#e3c877';
+  ctx.font = '600 46px "Songti SC","Noto Serif SC",Georgia,serif';
+  ctx.fillText('七　牌　阵', W / 2, 132);
+  ctx.fillStyle = '#7d7367';
+  ctx.font = '20px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.letterSpacing = '6px';
+  ctx.fillText('S E V E N F O L D   S P R E A D', W / 2, 176);
+  ctx.letterSpacing = '0px';
+
+  // 分隔
+  ctx.strokeStyle = 'rgba(201,162,39,.28)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(W / 2 - 150, 208); ctx.lineTo(W / 2 + 150, 208); ctx.stroke();
+
+  // 载入图片
+  const rec = state.picks;
+  const imgs = await Promise.all(rec.map(p => loadImg('images/' + CARDS[p.card].file)));
+
+  const S = 1000;
+  const W0 = S * 0.192;
+  const H0 = W0 * 1920 / 1100;
+  const cx = W / 2, cy = 800;
+  const R = S * GEO.ringR;
+
+  const slots = [];
+  for (let k = 0; k < 6; k++) {
+    slots.push(((state.ringStart + k * state.ringDir) % 6 + 6) % 6);
+  }
+
+  // 环线
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(201,162,39,.14)';
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+  ctx.restore();
+
+  // 外环
+  for (let k = 0; k < 6; k++) {
+    const slot = slots[k];
+    const ang = (-90 + slot * 60) * Math.PI / 180;
+    const x = cx + R * Math.cos(ang);
+    const y = cy + R * Math.sin(ang);
+    drawCard(ctx, imgs[k], x, y, W0 * GEO.ringScale, H0 * GEO.ringScale, 0, state.reversed[k]);
+  }
+
+  // 中心
+  drawCard(ctx, imgs[6], cx, cy, W0, H0, 0, state.reversed[6]);
+
+  // 中心微光
+  const cg = ctx.createRadialGradient(cx, cy, 30, cx, cy, 330);
+  cg.addColorStop(0, 'rgba(227,200,119,.10)');
+  cg.addColorStop(1, 'rgba(227,200,119,0)');
+  ctx.fillStyle = cg;
+  ctx.fillRect(cx - 340, cy - 340, 680, 680);
+
+  // 底部信息
+  const t = state.picks[state.picks.length - 1].time;
+  const fx = 108, fy = 1360;
+  const FONT = '"PingFang SC","Microsoft YaHei",sans-serif';
+
+  ctx.strokeStyle = 'rgba(201,162,39,.22)';
+  ctx.beginPath(); ctx.moveTo(fx, fy - 56); ctx.lineTo(W - fx, fy - 56); ctx.stroke();
+
+  ctx.textAlign = 'left';
+  const rows = [
+    ['时　间', fmtTime(t)],
+    ['随机码', state.hash8 + '　　' + (state.src === 'drand'
+      ? 'drand 信标 #' + state.round
+      : state.src === 'random.org' ? 'random.org 大气噪声' : '本地 CSPRNG')],
+    ['取牌位', state.picks.map(p => String(p.pos + 1).padStart(2, '0')).join('　·　')]
+  ];
+  rows.forEach((r, i) => {
+    ctx.fillStyle = '#7d7367';
+    ctx.font = '24px ' + FONT;
+    ctx.fillText(r[0], fx, fy + i * 52);
+    ctx.fillStyle = '#ded3c1';
+    ctx.font = '25px ' + FONT;
+    ctx.fillText(r[1], fx + 148, fy + i * 52);
+  });
+
+  // 牌名清单（带位序）
+  const circ = ['①','②','③','④','⑤','⑥','⑦'];
+  const names = rec.map((p, i) => {
+    const c = CARDS[p.card];
+    return circ[i] + ' ' + c.cn + (state.reversed[i] ? '（逆）' : '');
+  });
+  ctx.fillStyle = '#8b8172';
+  ctx.font = '25px ' + FONT;
+  ctx.fillText(names.slice(0, 4).join('　'), fx, fy + 218);
+  ctx.fillText(names.slice(4).join('　'), fx, fy + 262);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#57504a';
+  ctx.font = '20px ' + FONT;
+  ctx.fillText('牌序于洗牌瞬间即以真随机数确定　·　本图仅作记录', W / 2, fy + 336);
+
+  return cv.toDataURL('image/png');
+}
+
+function drawCard(ctx, img, cx, cy, w, h, rotDeg, reversed) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rotDeg * Math.PI / 180);
+  if (reversed) ctx.rotate(Math.PI);
+
+  ctx.shadowColor = 'rgba(0,0,0,.66)';
+  ctx.shadowBlur = 22;
+  ctx.shadowOffsetY = 8;
+  roundRect(ctx, -w / 2, -h / 2, w, h, 7);
+  ctx.fillStyle = '#080706';
+  ctx.fill();
+
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+
+  ctx.save();
+  roundRect(ctx, -w / 2, -h / 2, w, h, 7);
+  ctx.clip();
+  ctx.drawImage(img, -w / 2, -h / 2, w, h);
+  ctx.restore();
+
+  ctx.strokeStyle = 'rgba(201,162,39,.42)';
+  ctx.lineWidth = 1.6;
+  roundRect(ctx, -w / 2, -h / 2, w, h, 7);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+$('#btnExport').addEventListener('click', async () => {
+  const btn = $('#btnExport');
+  btn.disabled = true;
+  btn.textContent = '生成中…';
+  try {
+    const url = await buildImage();
+    const t = state.picks[state.picks.length - 1].time;
+    const d = new Date(t);
+    const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') +
+      String(d.getDate()).padStart(2, '0') + '-' +
+      String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') +
+      String(d.getSeconds()).padStart(2, '0');
+    const name = 'sevenfold-' + state.hash8 + '-' + stamp + '.png';
+
+    const dl = $('#mdl');
+    dl.href = url;
+    dl.download = name;
+    $('#mimg').src = url;
+    $('#modal').hidden = false;
+  } catch (e) {
+    toast(location.protocol === 'file:'
+      ? '本地文件模式无法导出图片，请把整站放到 http(s) 下访问后再保存'
+      : '生成失败：' + e.message, 6000);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '保存图片';
+  }
+});
+
+/* =========================================================
+   11. 导出网页（自包含单文件，带纯净牌阵浮层）
+   ========================================================= */
+function escHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+async function buildHtmlDoc() {
+  const rec = state.picks;
+  if (rec.length < 7) return '';
+
+  const slots = [];
+  for (let k = 0; k < 6; k++) slots.push(((state.ringStart + k * state.ringDir) % 6 + 6) % 6);
+
+  // 牌面内嵌为 dataURI（560px 宽，足够任何屏幕清晰显示）
+  const imgs = await Promise.all(rec.map(p => loadImg('images/' + CARDS[p.card].file)));
+  const data = [];
+  for (const im of imgs) {
+    const w = 560;
+    const h = Math.round(w * im.naturalHeight / im.naturalWidth);
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    cv.getContext('2d').drawImage(im, 0, 0, w, h);
+    data.push(cv.toDataURL('image/jpeg', 0.82));
+  }
+
+  const circ = ['①', '②', '③', '④', '⑤', '⑥', '⑦'];
+  const base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+  const t = rec[6].time;
+  const srcTxt = state.src === 'drand'
+    ? 'drand 分布式信标 #' + state.round
+    : state.src === 'random.org' ? 'random.org 大气噪声' : '本地 CSPRNG';
+
+  const cardHTML = i => {
+    const isC = i === 6;
+    const ang = (-90 + (isC ? 0 : slots[i]) * 60) * Math.PI / 180;
+    const R = isC ? 0 : 34.5;
+    const x = (50 + R * Math.cos(ang)).toFixed(3);
+    const y = (50.5 + R * Math.sin(ang)).toFixed(3);
+    const w = isC ? 19.2 : 14.98;
+    return '<div class="card' + (isC ? ' c' : '') + (state.reversed[i] ? ' rev' : '') + '"' +
+      (isC ? ' data-ctr' : '') +
+      ' style="left:' + x + '%;top:' + y + '%;width:' + w + '%">' +
+      '<img data-k="' + i + '" alt=""></div>';
+  };
+  const ring = [0, 1, 2, 3, 4, 5, 6].map(cardHTML).join('');
+
+  const listHTML = rec.map((p, i) => {
+    const c = CARDS[p.card];
+    return '<a class="li" href="' + escHtml(base + 'cards/' + c.slug + '.html') + '" target="_blank" rel="noopener">' +
+      '<span class="th"><img data-k="' + i + '" class="' + (state.reversed[i] ? 'rev' : '') + '" alt=""></span>' +
+      '<span class="n">' + circ[i] + '</span>' +
+      '<span class="cn">' + escHtml(c.cn) + '</span></a>';
+  }).join('');
+
+  const positions = rec.map(p => String(p.pos + 1).padStart(2, '0')).join(' · ');
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e0c">
+<title>七牌阵 · ${state.hash8}</title>
+<style>
+:root{--gold:#c9a227;--gold2:#e3c877;--text:#eee6d9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{min-height:100svh;color:var(--text);
+  background:radial-gradient(120% 70% at 50% -10%,#2a2017 0%,#14100d 45%,#0c0a09 78%);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+body.lock{overflow:hidden}
+.wrap{max-width:640px;margin:0 auto;padding:26px 16px calc(38px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center}
+header{text-align:center}
+h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-weight:600;font-size:27px;
+  letter-spacing:12px;color:var(--gold2);text-indent:12px;text-shadow:0 2px 24px rgba(201,162,39,.22)}
+.sub{margin-top:8px;font-size:10px;letter-spacing:4px;color:#7d7367}
+.rule{width:130px;height:1px;background:rgba(201,162,39,.25);margin:16px 0 0}
+.stage{position:relative;width:100%;aspect-ratio:1/1;margin:10px 0 0}
+.halo{position:absolute;left:50%;top:50.5%;width:69%;aspect-ratio:1/1;
+  transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(201,162,39,.14);
+  box-shadow:inset 0 0 90px rgba(201,162,39,.05);pointer-events:none}
+.card{position:absolute;transform:translate(-50%,-50%);width:14.98%;aspect-ratio:1100/1920;
+  border-radius:4px;overflow:hidden;background:#0a0908;
+  box-shadow:0 9px 22px rgba(0,0,0,.62),0 0 0 1px rgba(201,162,39,.24)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card.rev img{transform:rotate(180deg)}
+.card.c{width:19.2%;z-index:3;cursor:zoom-in;
+  box-shadow:0 0 36px rgba(201,162,39,.2),0 12px 30px rgba(0,0,0,.72),0 0 0 1px rgba(201,162,39,.42)}
+.hint{margin:15px 0 0;font-size:10.5px;letter-spacing:2px;color:#6f6659;text-align:center}
+.hint b{color:#a2967f;font-weight:400}
+.meta{width:100%;margin-top:22px;border-top:1px solid rgba(201,162,39,.2);padding-top:16px;
+  display:flex;flex-direction:column;gap:9px}
+.row{display:flex;gap:14px;font-size:12px;line-height:1.7}
+.k{flex:0 0 58px;color:#7a7060;letter-spacing:3px;font-size:11px}
+.v{color:#ded3c1;letter-spacing:.4px;word-break:break-all}
+.v em{font-style:normal;color:var(--gold2);letter-spacing:1.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.seed{margin-top:2px;font-size:9.5px;line-height:1.7;color:#5f574c;word-break:break-all;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note{margin-top:14px;font-size:10px;color:#5a534a;letter-spacing:1px;text-align:center;line-height:1.8}
+.listttl{width:100%;margin-top:24px;font-size:10px;letter-spacing:2px;color:#6f6659;
+  display:flex;justify-content:space-between}
+.list{width:100%;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.li{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;
+  color:#b3a794;padding:5px 2px;border-radius:4px;transition:background .2s,color .2s}
+.li:hover{background:rgba(201,162,39,.07);color:var(--gold2)}
+.th{display:block;width:100%;line-height:0;border-radius:2.5px;overflow:hidden;background:#0a0908;
+  box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.th img{width:100%;display:block}
+.th img.rev{transform:rotate(180deg)}
+.li .n{font-size:9px;color:#6f6659}
+.li .cn{font-size:9.5px;letter-spacing:.5px;max-width:100%;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.li:hover .n{color:#8f836f}
+/* 纯净牌阵浮层：无任何文字 */
+#pure{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(80% 80% at 50% 45%,#17130f 0%,#0a0908 70%);cursor:zoom-out}
+#pure.on{display:flex;animation:pfade .32s ease}
+@keyframes pfade{from{opacity:0}to{opacity:1}}
+#pure .pstage{position:relative;width:min(100vw,100svh);height:min(100vw,100svh)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>七牌阵</h1>
+    <div class="sub">SEVENFOLD SPREAD</div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="stage">
+    <div class="halo"></div>
+    ${ring}
+  </div>
+
+  <p class="hint">轻触 <b>中心牌</b> · 展开纯净牌阵</p>
+
+  <div class="meta">
+    <div class="row"><span class="k">时　间</span><span class="v">${fmtTime(t)}</span></div>
+    <div class="row"><span class="k">随机码</span><span class="v"><em>${state.hash8}</em>　${(srcTxt)}</span></div>
+    <div class="row"><span class="k">取牌位</span><span class="v">${positions}</span></div>
+    <div class="seed">${state.seedHex}</div>
+  </div>
+
+  <div class="note">牌序于洗牌瞬间即以真随机数确定　·　本页仅作记录</div>
+
+  <div class="listttl"><span>牌义索引</span><span>轻触小图查看</span></div>
+  <div class="list">${listHTML}</div>
+</div>
+
+<div id="pure">
+  <div class="pstage">
+    <div class="halo"></div>
+    ${ring}
+  </div>
+</div>
+
+<script>
+(function () {
+  var IMGS = ${JSON.stringify(data)};
+  var nodes = document.querySelectorAll('img[data-k]');
+  for (var i = 0; i < nodes.length; i++) nodes[i].src = IMGS[+nodes[i].getAttribute('data-k')];
+
+  var pure = document.getElementById('pure');
+  var ctr = document.querySelector('[data-ctr]');
+
+  function open() {
+    pure.classList.add('on');
+    document.body.classList.add('lock');
+  }
+  function close() {
+    pure.classList.remove('on');
+    document.body.classList.remove('lock');
+  }
+  ctr.addEventListener('click', function (e) {
+    if (pure.classList.contains('on')) return;
+    e.stopPropagation();
+    open();
+  });
+  document.addEventListener('click', function () {
+    if (pure.classList.contains('on')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();
+<\/script>
+</body>
+</html>`;
+}
+
+$('#btnHtml').addEventListener('click', async () => {
+  const btn = $('#btnHtml');
+  btn.disabled = true;
+  btn.textContent = '生成中…';
+  try {
+    const doc = await buildHtmlDoc();
+    if (!doc) throw new Error('牌阵未完成');
+
+    const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const d = new Date(state.picks[6].time);
+    const p = (n, w = 2) => String(n).padStart(w, '0');
+    const stamp = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' +
+      p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+    const name = 'sevenfold-' + state.hash8 + '-' + stamp + '.html';
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 8000);
+
+    toast('已生成网页文件　·　本地打开即可查看，点中心牌出纯净阵图', 5600);
+  } catch (e) {
+    toast(IS_FILE
+      ? '本地文件模式无法内嵌牌面，请把整站放到 http(s) 下访问后再导出'
+      : '生成失败：' + e.message, 6000);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '保存网页';
+  }
+});
+
+$('#mclose').addEventListener('click', () => { $('#modal').hidden = true; });
+$('#modal').addEventListener('click', e => {
+  if (e.target.id === 'modal') $('#modal').hidden = true;
+});
+
+$('#btnAgain').addEventListener('click', () => location.reload());
+</script>
+</body>
+</html>

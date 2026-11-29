@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>韦特塔罗 · Rider-Waite-Smith Tarot</title>
+<style>:root{
+  --bg:#14110f; --panel:#1d1916; --panel2:#241f1a;
+  --gold:#c9a227; --gold-soft:#e0c469;
+  --text:#eee6d9; --muted:#9c9081; --line:#3a3026;
+  --maxw:760px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:radial-gradient(900px 480px at 50% -80px,#2a2118 0%,var(--bg) 62%);
+  color:var(--text);line-height:1.72;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  min-height:100vh;padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+
+/* ---------- 索引页 ---------- */
+.hero{text-align:center;padding:44px 16px 20px}
+.hero h1{
+  margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:clamp(26px,7vw,42px);font-weight:600;letter-spacing:5px;
+  color:var(--gold-soft);text-shadow:0 2px 16px rgba(201,162,39,.25);
+}
+.hero .sub{margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:2px}
+.drawlink{
+  display:inline-flex;align-items:center;gap:11px;margin-top:22px;padding:11px 20px;
+  border:1px solid rgba(201,162,39,.4);border-radius:4px;
+  background:linear-gradient(180deg,#241d13,#1a1510);
+  transition:.25s ease;
+}
+@media(hover:hover){.drawlink:hover{border-color:var(--gold);box-shadow:0 0 20px rgba(201,162,39,.22)}}
+.drawlink .dl-ico{color:var(--gold);font-size:15px}
+.drawlink .dl-txt{display:flex;flex-direction:column;text-align:left;line-height:1.35}
+.drawlink .dl-txt b{color:var(--gold-soft);font-size:13.5px;font-weight:500;letter-spacing:2px}
+.drawlink .dl-txt i{color:#7d7367;font-size:10.5px;font-style:normal;letter-spacing:1px}
+.hero .lead{
+  max-width:520px;margin:16px auto 0;color:#b3a893;font-size:13.5px;line-height:1.8;
+}
+.gsec{margin-top:34px}
+.ghead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.ghead h2{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:19px;font-weight:600;color:var(--gold-soft);letter-spacing:2px}
+.ghead .en{color:var(--muted);font-size:12px;letter-spacing:1px}
+.ghead .desc{margin-left:auto;color:#7d7367;font-size:11.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:20px 14px}}
+.tile{
+  display:block;background:var(--panel);border:1px solid var(--line);
+  border-radius:9px;padding:7px 7px 9px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.tile:active{transform:scale(.97)}
+@media(hover:hover){.tile:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 22px rgba(0,0,0,.45)}}
+.tile .pic{position:relative;width:100%;aspect-ratio:1100/1920;border-radius:5px;overflow:hidden;
+  background:linear-gradient(160deg,#2b241d,#191512)}
+.tile .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .cn{margin-top:7px;text-align:center;font-size:13px;letter-spacing:.5px}
+.tile .en{margin-top:1px;text-align:center;font-size:10px;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{text-align:center;padding:30px 16px;margin-top:40px;border-top:1px solid var(--line);
+  color:#6e6458;font-size:11.5px;line-height:1.9}
+
+/* ---------- 单牌页 ---------- */
+.topbar{position:sticky;top:0;z-index:10;background:rgba(20,17,15,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .inner{max-width:var(--maxw);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.backbtn{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;color:var(--gold-soft);
+  padding:4px 2px}
+.backbtn svg{width:16px;height:16px}
+.crumb{margin-left:auto;color:var(--muted);font-size:12px;letter-spacing:1px}
+
+.card-hero{text-align:center;padding:26px 0 6px}
+.card-fig{
+  display:inline-block;position:relative;max-width:min(74vw,340px);
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,39,.25);
+}
+.card-fig img{display:block;width:100%;height:auto}
+.card-title{margin:22px 0 0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:26px;font-weight:600;color:var(--gold-soft);letter-spacing:2px}
+.card-title .en{display:block;margin-top:4px;font-family:Georgia,serif;
+  font-size:13px;font-weight:400;color:var(--muted);letter-spacing:1px}
+.meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.pill{font-size:11.5px;color:#c9bda8;background:rgba(201,162,39,.08);
+  border:1px solid rgba(201,162,39,.22);border-radius:999px;padding:3px 11px;letter-spacing:.5px}
+.kws{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.kw{font-size:12px;color:var(--gold-soft);background:rgba(201,162,39,.1);
+  border:1px solid rgba(201,162,39,.3);border-radius:6px;padding:3px 10px}
+
+.sections{margin-top:34px}
+.blk{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:18px 18px 16px;margin-bottom:16px}
+.blk h2{display:flex;align-items:center;gap:9px;margin:0 0 10px;
+  font-size:15px;font-weight:600;color:var(--gold-soft);letter-spacing:1.5px}
+.blk h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--gold);display:block}
+.blk p{margin:0;color:#d9cfc0;font-size:14.5px;line-height:1.95}
+.blk.up h2::before{background:#8fbf7a}
+.blk.rev h2::before{background:#c98a5a}
+
+.pager{display:flex;gap:12px;margin:26px 0 8px}
+.pager a{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;font-size:13px;transition:border-color .16s}
+.pager a:active{border-color:var(--gold)}
+.pager a.next{text-align:right}
+.pager .lbl{display:block;color:var(--muted);font-size:10.5px;letter-spacing:1px;margin-bottom:2px}
+.pager .nm{color:var(--text)}
+.pager a.disabled{opacity:.32;pointer-events:none}</style>
+
+</head>
+<body>
+
+
+<div class="hero">
+  <h1>韦特塔罗</h1>
+  <div class="sub">RIDER-WAITE-SMITH TAROT · 1910 · 78 CARDS</div>
+  <p class="lead">点击任意一张牌，查看牌面画面解析、正位与逆位的寓意。共七十八张，另附牌背。</p>
+  <a class="drawlink" href="draw.html">
+    <span class="dl-ico">✦</span>
+    <span class="dl-txt"><b>七牌阵 · 抽牌</b><i>真随机洗牌 · 上六下一</i></span>
+  </a>
+</div>
+<main class="wrap">
+  <section class="gsec">
+    <div class="ghead">
+      <h2>大阿卡纳</h2><span class="en">Major Arcana</span><span class="desc">0 – 21</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="cards/00-the-fool.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_00_The_Fool.jpg" alt="愚者" loading="lazy" decoding="async"></div>
+        <div class="cn">愚者</div>
+        <div class="en">The Fool</div>
+      </a>
+      <a class="tile" href="cards/01-the-magician.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_01_The_Magician.jpg" alt="魔术师" loading="lazy" decoding="async"></div>
+        <div class="cn">魔术师</div>
+        <div class="en">The Magician</div>
+      </a>
+      <a class="tile" href="cards/02-the-high-priestess.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_02_The_High_Priestess.jpg" alt="女祭司" loading="lazy" decoding="async"></div>
+        <div class="cn">女祭司</div>
+        <div class="en">The High Priestess</div>
+      </a>
+      <a class="tile" href="cards/03-the-empress.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_03_The_Empress.jpg" alt="皇后" loading="lazy" decoding="async"></div>
+        <div class="cn">皇后</div>
+        <div class="en">The Empress</div>
+      </a>
+      <a class="tile" href="cards/04-the-emperor.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_04_The_Emperor.jpg" alt="皇帝" loading="lazy" decoding="async"></div>
+        <div class="cn">皇帝</div>
+        <div class="en">The Emperor</div>
+      </a>
+      <a class="tile" href="cards/05-the-hierophant.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_05_The_Hierophant.jpg" alt="教皇" loading="lazy" decoding="async"></div>
+        <div class="cn">教皇</div>
+        <div class="en">The Hierophant</div>
+      </a>
+      <a class="tile" href="cards/06-the-lovers.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_06_The_Lovers.jpg" alt="恋人" loading="lazy" decoding="async"></div>
+        <div class="cn">恋人</div>
+        <div class="en">The Lovers</div>
+      </a>
+      <a class="tile" href="cards/07-the-chariot.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_07_The_Chariot.jpg" alt="战车" loading="lazy" decoding="async"></div>
+        <div class="cn">战车</div>
+        <div class="en">The Chariot</div>
+      </a>
+      <a class="tile" href="cards/08-strength.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_08_Strength.jpg" alt="力量" loading="lazy" decoding="async"></div>
+        <div class="cn">力量</div>
+        <div class="en">Strength</div>
+      </a>
+      <a class="tile" href="cards/09-the-hermit.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_09_The_Hermit.jpg" alt="隐者" loading="lazy" decoding="async"></div>
+        <div class="cn">隐者</div>
+        <div class="en">The Hermit</div>
+      </a>
+      <a class="tile" href="cards/10-wheel-of-fortune.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_10_Wheel_of_Fortune.jpg" alt="命运之轮" loading="lazy" decoding="async"></div>
+        <div class="cn">命运之轮</div>
+        <div class="en">Wheel of Fortune</div>
+      </a>
+      <a class="tile" href="cards/11-justice.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_11_Justice.jpg" alt="正义" loading="lazy" decoding="async"></div>
+        <div class="cn">正义</div>
+        <div class="en">Justice</div>
+      </a>
+      <a class="tile" href="cards/12-the-hanged-man.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_12_The_Hanged_Man.jpg" alt="倒吊人" loading="lazy" decoding="async"></div>
+        <div class="cn">倒吊人</div>
+        <div class="en">The Hanged Man</div>
+      </a>
+      <a class="tile" href="cards/13-death.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_13_Death.jpg" alt="死神" loading="lazy" decoding="async"></div>
+        <div class="cn">死神</div>
+        <div class="en">Death</div>
+      </a>
+      <a class="tile" href="cards/14-temperance.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_14_Temperance.jpg" alt="节制" loading="lazy" decoding="async"></div>
+        <div class="cn">节制</div>
+        <div class="en">Temperance</div>
+      </a>
+      <a class="tile" href="cards/15-the-devil.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_15_The_Devil.jpg" alt="恶魔" loading="lazy" decoding="async"></div>
+        <div class="cn">恶魔</div>
+        <div class="en">The Devil</div>
+      </a>
+      <a class="tile" href="cards/16-the-tower.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_16_The_Tower.jpg" alt="高塔" loading="lazy" decoding="async"></div>
+        <div class="cn">高塔</div>
+        <div class="en">The Tower</div>
+      </a>
+      <a class="tile" href="cards/17-the-star.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_17_The_Star.jpg" alt="星星" loading="lazy" decoding="async"></div>
+        <div class="cn">星星</div>
+        <div class="en">The Star</div>
+      </a>
+      <a class="tile" href="cards/18-the-moon.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_18_The_Moon.jpg" alt="月亮" loading="lazy" decoding="async"></div>
+        <div class="cn">月亮</div>
+        <div class="en">The Moon</div>
+      </a>
+      <a class="tile" href="cards/19-the-sun.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_19_The_Sun.jpg" alt="太阳" loading="lazy" decoding="async"></div>
+        <div class="cn">太阳</div>
+        <div class="en">The Sun</div>
+      </a>
+      <a class="tile" href="cards/20-judgement.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_20_Judgement.jpg" alt="审判" loading="lazy" decoding="async"></div>
+        <div class="cn">审判</div>
+        <div class="en">Judgement</div>
+      </a>
+      <a class="tile" href="cards/21-the-world.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_21_The_World.jpg" alt="世界" loading="lazy" decoding="async"></div>
+        <div class="cn">世界</div>
+        <div class="en">The World</div>
+      </a>
+    </div>
+    <p class="gdesc" style="color:#8b8071;font-size:12.5px;margin:12px 2px 0">从愚者到世界，二十二张大阿卡纳勾勒出人生旅程的原型与转折。</p>
+  </section>
+  <section class="gsec">
+    <div class="ghead">
+      <h2>权杖</h2><span class="en">Wands</span><span class="desc">火元素 · Fire</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="cards/wands-ace.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_01_(Ace).jpg" alt="权杖王牌" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖王牌</div>
+        <div class="en">Ace of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-02.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_02.jpg" alt="权杖二" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖二</div>
+        <div class="en">Two of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-03.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_03.jpg" alt="权杖三" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖三</div>
+        <div class="en">Three of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-04.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_04.jpg" alt="权杖四" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖四</div>
+        <div class="en">Four of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-05.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_05.jpg" alt="权杖五" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖五</div>
+        <div class="en">Five of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-06.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_06.jpg" alt="权杖六" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖六</div>
+        <div class="en">Six of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-07.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_07.jpg" alt="权杖七" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖七</div>
+        <div class="en">Seven of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-08.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_08.jpg" alt="权杖八" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖八</div>
+        <div class="en">Eight of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-09.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_09.jpg" alt="权杖九" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖九</div>
+        <div class="en">Nine of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-10.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_10.jpg" alt="权杖十" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖十</div>
+        <div class="en">Ten of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-page.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_11_(Page).jpg" alt="权杖侍从" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖侍从</div>
+        <div class="en">Page of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-knight.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_12_(Knight).jpg" alt="权杖骑士" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖骑士</div>
+        <div class="en">Knight of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-queen.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_13_(Queen).jpg" alt="权杖王后" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖王后</div>
+        <div class="en">Queen of Wands</div>
+      </a>
+      <a class="tile" href="cards/wands-king.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Wands_14_(King).jpg" alt="权杖国王" loading="lazy" decoding="async"></div>
+        <div class="cn">权杖国王</div>
+        <div class="en">King of Wands</div>
+      </a>
+    </div>
+    <p class="gdesc" style="color:#8b8071;font-size:12.5px;margin:12px 2px 0">象征行动、热情与创造力，讲述意志如何将灵感化为现实。</p>
+  </section>
+  <section class="gsec">
+    <div class="ghead">
+      <h2>圣杯</h2><span class="en">Cups</span><span class="desc">水元素 · Water</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="cards/cups-ace.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_01_(Ace).jpg" alt="圣杯王牌" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯王牌</div>
+        <div class="en">Ace of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-02.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_02.jpg" alt="圣杯二" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯二</div>
+        <div class="en">Two of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-03.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_03.jpg" alt="圣杯三" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯三</div>
+        <div class="en">Three of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-04.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_04.jpg" alt="圣杯四" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯四</div>
+        <div class="en">Four of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-05.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_05.jpg" alt="圣杯五" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯五</div>
+        <div class="en">Five of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-06.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_06.jpg" alt="圣杯六" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯六</div>
+        <div class="en">Six of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-07.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_07.jpg" alt="圣杯七" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯七</div>
+        <div class="en">Seven of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-08.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_08.jpg" alt="圣杯八" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯八</div>
+        <div class="en">Eight of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-09.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_09.jpg" alt="圣杯九" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯九</div>
+        <div class="en">Nine of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-10.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_10.jpg" alt="圣杯十" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯十</div>
+        <div class="en">Ten of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-page.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_11_(Page).jpg" alt="圣杯侍从" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯侍从</div>
+        <div class="en">Page of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-knight.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_12_(Knight).jpg" alt="圣杯骑士" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯骑士</div>
+        <div class="en">Knight of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-queen.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_13_(Queen).jpg" alt="圣杯王后" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯王后</div>
+        <div class="en">Queen of Cups</div>
+      </a>
+      <a class="tile" href="cards/cups-king.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Cups_14_(King).jpg" alt="圣杯国王" loading="lazy" decoding="async"></div>
+        <div class="cn">圣杯国王</div>
+        <div class="en">King of Cups</div>
+      </a>
+    </div>
+    <p class="gdesc" style="color:#8b8071;font-size:12.5px;margin:12px 2px 0">象征情感、关系与直觉，映照内心的爱、渴望与疗愈。</p>
+  </section>
+  <section class="gsec">
+    <div class="ghead">
+      <h2>宝剑</h2><span class="en">Swords</span><span class="desc">风元素 · Air</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="cards/swords-ace.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_01_(Ace).jpg" alt="宝剑王牌" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑王牌</div>
+        <div class="en">Ace of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-02.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_02.jpg" alt="宝剑二" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑二</div>
+        <div class="en">Two of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-03.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_03.jpg" alt="宝剑三" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑三</div>
+        <div class="en">Three of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-04.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_04.jpg" alt="宝剑四" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑四</div>
+        <div class="en">Four of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-05.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_05.jpg" alt="宝剑五" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑五</div>
+        <div class="en">Five of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-06.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_06.jpg" alt="宝剑六" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑六</div>
+        <div class="en">Six of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-07.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_07.jpg" alt="宝剑七" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑七</div>
+        <div class="en">Seven of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-08.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_08.jpg" alt="宝剑八" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑八</div>
+        <div class="en">Eight of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-09.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_09.jpg" alt="宝剑九" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑九</div>
+        <div class="en">Nine of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-10.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_10.jpg" alt="宝剑十" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑十</div>
+        <div class="en">Ten of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-page.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_11_(Page).jpg" alt="宝剑侍从" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑侍从</div>
+        <div class="en">Page of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-knight.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_12_(Knight).jpg" alt="宝剑骑士" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑骑士</div>
+        <div class="en">Knight of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-queen.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_13_(Queen).jpg" alt="宝剑王后" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑王后</div>
+        <div class="en">Queen of Swords</div>
+      </a>
+      <a class="tile" href="cards/swords-king.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Swords_14_(King).jpg" alt="宝剑国王" loading="lazy" decoding="async"></div>
+        <div class="cn">宝剑国王</div>
+        <div class="en">King of Swords</div>
+      </a>
+    </div>
+    <p class="gdesc" style="color:#8b8071;font-size:12.5px;margin:12px 2px 0">象征思维、沟通与冲突，揭示理性、真相与抉择的力量。</p>
+  </section>
+  <section class="gsec">
+    <div class="ghead">
+      <h2>星币</h2><span class="en">Pentacles</span><span class="desc">土元素 · Earth</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="cards/pentacles-ace.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_01_(Ace).jpg" alt="星币王牌" loading="lazy" decoding="async"></div>
+        <div class="cn">星币王牌</div>
+        <div class="en">Ace of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-02.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_02.jpg" alt="星币二" loading="lazy" decoding="async"></div>
+        <div class="cn">星币二</div>
+        <div class="en">Two of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-03.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_03.jpg" alt="星币三" loading="lazy" decoding="async"></div>
+        <div class="cn">星币三</div>
+        <div class="en">Three of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-04.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_04.jpg" alt="星币四" loading="lazy" decoding="async"></div>
+        <div class="cn">星币四</div>
+        <div class="en">Four of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-05.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_05.jpg" alt="星币五" loading="lazy" decoding="async"></div>
+        <div class="cn">星币五</div>
+        <div class="en">Five of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-06.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_06.jpg" alt="星币六" loading="lazy" decoding="async"></div>
+        <div class="cn">星币六</div>
+        <div class="en">Six of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-07.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_07.jpg" alt="星币七" loading="lazy" decoding="async"></div>
+        <div class="cn">星币七</div>
+        <div class="en">Seven of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-08.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_08.jpg" alt="星币八" loading="lazy" decoding="async"></div>
+        <div class="cn">星币八</div>
+        <div class="en">Eight of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-09.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_09.jpg" alt="星币九" loading="lazy" decoding="async"></div>
+        <div class="cn">星币九</div>
+        <div class="en">Nine of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-10.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_10.jpg" alt="星币十" loading="lazy" decoding="async"></div>
+        <div class="cn">星币十</div>
+        <div class="en">Ten of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-page.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_11_(Page).jpg" alt="星币侍从" loading="lazy" decoding="async"></div>
+        <div class="cn">星币侍从</div>
+        <div class="en">Page of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-knight.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_12_(Knight).jpg" alt="星币骑士" loading="lazy" decoding="async"></div>
+        <div class="cn">星币骑士</div>
+        <div class="en">Knight of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-queen.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_13_(Queen).jpg" alt="星币王后" loading="lazy" decoding="async"></div>
+        <div class="cn">星币王后</div>
+        <div class="en">Queen of Pentacles</div>
+      </a>
+      <a class="tile" href="cards/pentacles-king.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_Pentacles_14_(King).jpg" alt="星币国王" loading="lazy" decoding="async"></div>
+        <div class="cn">星币国王</div>
+        <div class="en">King of Pentacles</div>
+      </a>
+    </div>
+    <p class="gdesc" style="color:#8b8071;font-size:12.5px;margin:12px 2px 0">象征物质、工作与身体，关乎务实的耕耘、收获与安稳。</p>
+  </section>
+  <section class="gsec">
+    <div class="ghead">
+      <h2>牌背</h2><span class="en">Card Back</span><span class="desc">整套收尾</span>
+    </div>
+    <div class="grid">
+      <a class="tile" href="cards/card-back.html">
+        <div class="pic"><img src="images/thumb/RWS_Tarot_1910_-_000_back.jpg" alt="牌背" loading="lazy" decoding="async"></div>
+        <div class="cn">牌背</div>
+        <div class="en">Card Back</div>
+      </a>
+    </div>
+    <p class="gdesc" style="color:#8b8071;font-size:12.5px;margin:12px 2px 0">整套牌组的封面与收尾。</p>
+  </section>
+</main>
+<footer>
+  牌面图像来自 Wikimedia Commons，Rider-Waite-Smith 塔罗（1910）已进入公有领域。<br>
+  本页为纯静态知识展示，仅供学习与收藏。
+</footer>
+
+</body>
+</html>

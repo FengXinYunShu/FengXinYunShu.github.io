@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>倒吊人 The Hanged Man · 韦特塔罗</title>
+<style>:root{
+  --bg:#14110f; --panel:#1d1916; --panel2:#241f1a;
+  --gold:#c9a227; --gold-soft:#e0c469;
+  --text:#eee6d9; --muted:#9c9081; --line:#3a3026;
+  --maxw:760px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:radial-gradient(900px 480px at 50% -80px,#2a2118 0%,var(--bg) 62%);
+  color:var(--text);line-height:1.72;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  min-height:100vh;padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+
+/* ---------- 索引页 ---------- */
+.hero{text-align:center;padding:44px 16px 20px}
+.hero h1{
+  margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:clamp(26px,7vw,42px);font-weight:600;letter-spacing:5px;
+  color:var(--gold-soft);text-shadow:0 2px 16px rgba(201,162,39,.25);
+}
+.hero .sub{margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:2px}
+.drawlink{
+  display:inline-flex;align-items:center;gap:11px;margin-top:22px;padding:11px 20px;
+  border:1px solid rgba(201,162,39,.4);border-radius:4px;
+  background:linear-gradient(180deg,#241d13,#1a1510);
+  transition:.25s ease;
+}
+@media(hover:hover){.drawlink:hover{border-color:var(--gold);box-shadow:0 0 20px rgba(201,162,39,.22)}}
+.drawlink .dl-ico{color:var(--gold);font-size:15px}
+.drawlink .dl-txt{display:flex;flex-direction:column;text-align:left;line-height:1.35}
+.drawlink .dl-txt b{color:var(--gold-soft);font-size:13.5px;font-weight:500;letter-spacing:2px}
+.drawlink .dl-txt i{color:#7d7367;font-size:10.5px;font-style:normal;letter-spacing:1px}
+.hero .lead{
+  max-width:520px;margin:16px auto 0;color:#b3a893;font-size:13.5px;line-height:1.8;
+}
+.gsec{margin-top:34px}
+.ghead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.ghead h2{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:19px;font-weight:600;color:var(--gold-soft);letter-spacing:2px}
+.ghead .en{color:var(--muted);font-size:12px;letter-spacing:1px}
+.ghead .desc{margin-left:auto;color:#7d7367;font-size:11.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:20px 14px}}
+.tile{
+  display:block;background:var(--panel);border:1px solid var(--line);
+  border-radius:9px;padding:7px 7px 9px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.tile:active{transform:scale(.97)}
+@media(hover:hover){.tile:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 22px rgba(0,0,0,.45)}}
+.tile .pic{position:relative;width:100%;aspect-ratio:1100/1920;border-radius:5px;overflow:hidden;
+  background:linear-gradient(160deg,#2b241d,#191512)}
+.tile .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .cn{margin-top:7px;text-align:center;font-size:13px;letter-spacing:.5px}
+.tile .en{margin-top:1px;text-align:center;font-size:10px;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{text-align:center;padding:30px 16px;margin-top:40px;border-top:1px solid var(--line);
+  color:#6e6458;font-size:11.5px;line-height:1.9}
+
+/* ---------- 单牌页 ---------- */
+.topbar{position:sticky;top:0;z-index:10;background:rgba(20,17,15,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .inner{max-width:var(--maxw);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.backbtn{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;color:var(--gold-soft);
+  padding:4px 2px}
+.backbtn svg{width:16px;height:16px}
+.crumb{margin-left:auto;color:var(--muted);font-size:12px;letter-spacing:1px}
+
+.card-hero{text-align:center;padding:26px 0 6px}
+.card-fig{
+  display:inline-block;position:relative;max-width:min(74vw,340px);
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,39,.25);
+}
+.card-fig img{display:block;width:100%;height:auto}
+.card-title{margin:22px 0 0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:26px;font-weight:600;color:var(--gold-soft);letter-spacing:2px}
+.card-title .en{display:block;margin-top:4px;font-family:Georgia,serif;
+  font-size:13px;font-weight:400;color:var(--muted);letter-spacing:1px}
+.meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.pill{font-size:11.5px;color:#c9bda8;background:rgba(201,162,39,.08);
+  border:1px solid rgba(201,162,39,.22);border-radius:999px;padding:3px 11px;letter-spacing:.5px}
+.kws{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.kw{font-size:12px;color:var(--gold-soft);background:rgba(201,162,39,.1);
+  border:1px solid rgba(201,162,39,.3);border-radius:6px;padding:3px 10px}
+
+.sections{margin-top:34px}
+.blk{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:18px 18px 16px;margin-bottom:16px}
+.blk h2{display:flex;align-items:center;gap:9px;margin:0 0 10px;
+  font-size:15px;font-weight:600;color:var(--gold-soft);letter-spacing:1.5px}
+.blk h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--gold);display:block}
+.blk p{margin:0;color:#d9cfc0;font-size:14.5px;line-height:1.95}
+.blk.up h2::before{background:#8fbf7a}
+.blk.rev h2::before{background:#c98a5a}
+
+.pager{display:flex;gap:12px;margin:26px 0 8px}
+.pager a{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;font-size:13px;transition:border-color .16s}
+.pager a:active{border-color:var(--gold)}
+.pager a.next{text-align:right}
+.pager .lbl{display:block;color:var(--muted);font-size:10.5px;letter-spacing:1px;margin-bottom:2px}
+.pager .nm{color:var(--text)}
+.pager a.disabled{opacity:.32;pointer-events:none}</style>
+
+</head>
+<body>
+
+
+<header class="topbar"><div class="inner">
+  <a class="backbtn" href="../index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    返回牌阵
+  </a>
+  <span class="crumb">大阿卡纳</span>
+</div></header>
+
+<main class="wrap">
+  <div class="card-hero">
+    <figure class="card-fig"><img src="../images/RWS_Tarot_1910_-_12_The_Hanged_Man.jpg" alt="倒吊人 The Hanged Man"></figure>
+    <h1 class="card-title">倒吊人<span class="en">The Hanged Man</span></h1>
+    <div class="meta">
+      <span class="pill">大阿卡纳</span>
+      <span class="pill">编号 XII</span>
+    </div>
+    <div class="kws"><span class="kw">暂停</span><span class="kw">牺牲</span><span class="kw">视角</span><span class="kw">放下</span></div>
+  </div>
+
+  <div class="sections">
+    <section class="blk">
+      <h2>牌面描述</h2>
+      <p>男子以一足倒吊于 T 形木架，另一腿屈膝交叠，双手负于身后，神情平静，头顶有淡淡光环。</p>
+    </section>
+    <section class="blk up">
+      <h2>正位寓意</h2>
+      <p>象征主动的暂停与牺牲。换一个角度看待困境，放下执念，在等待与让步中获得领悟。</p>
+    </section>
+    <section class="blk rev">
+      <h2>逆位寓意</h2>
+      <p>拖延、无谓的牺牲、停滞不前，或拒绝改变视角，困在原地徒耗时光。</p>
+    </section>
+  </div>
+
+  <nav class="pager">
+    <a class="prev" href="11-justice.html"><span class="lbl">上一张</span><span class="nm">‹ 正义</span></a>
+    <a class="next" href="13-death.html"><span class="lbl">下一张</span><span class="nm">死神 ›</span></a>
+  </nav>
+</main>
+
+</body>
+</html>
