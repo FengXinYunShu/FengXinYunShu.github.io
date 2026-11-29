@@ -981,7 +981,7 @@ async function buildImage() {
   ctx.font = '20px ' + FONT;
   ctx.fillText('牌序于洗牌瞬间即以真随机数确定　·　本图仅作记录', W / 2, fy + 336);
 
-  return cv.toDataURL('image/png');
+  return cv.toDataURL('image/jpeg', 0.95);
 }
 
 function drawCard(ctx, img, cx, cy, w, h, rotDeg, reversed) {
@@ -1027,7 +1027,7 @@ $('#btnExport').addEventListener('click', async () => {
       String(d.getDate()).padStart(2, '0') + '-' +
       String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') +
       String(d.getSeconds()).padStart(2, '0');
-    const name = 'sevenfold-' + state.hash8 + '-' + stamp + '.png';
+    const name = 'sevenfold-' + state.hash8 + '-' + stamp + '.jpg';
 
     const dl = $('#mdl');
     dl.href = url;

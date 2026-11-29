@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#100e0c">
+<title>牌面链接 · 正位 / 逆位</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--gold:#c9a227;--gold-soft:#e3c877;--line:#3a3026}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(120% 70% at 50% -10%,#2a2017 0%,#14100d 45%,#0c0a09 78%);
+  color:#eee6d9;min-height:100vh;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:rgba(16,14,12,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:13px 16px 11px}
+.hrow{display:flex;align-items:baseline;gap:10px;max-width:1100px;margin:0 auto}
+h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:17px;font-weight:600;
+  letter-spacing:5px;color:var(--gold-soft)}
+.sub{font-size:10px;letter-spacing:1.5px;color:#6f6659}
+.sub b{color:#a2967f;font-weight:400}
+.sbar{max-width:1100px;margin:10px auto 0;position:relative}
+.sbar input{width:100%;padding:9px 12px 9px 32px;border-radius:4px;border:1px solid #2b241c;
+  background:#141110;color:#ded3c1;font:inherit;font-size:12.5px;outline:none}
+.sbar input:focus{border-color:rgba(201,162,39,.45)}
+.sbar::before{content:"⌕";position:absolute;left:11px;top:50%;transform:translateY(-52%);
+  color:#6f6659;font-size:15px;pointer-events:none}
+.grid{max-width:1100px;margin:0 auto;padding:14px 14px 0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.it{background:linear-gradient(180deg,#1b1714,#171310);border:1px solid #2b241c;border-radius:6px;padding:9px}
+.nm{display:flex;align-items:baseline;gap:6px;margin-bottom:7px;min-width:0}
+.nm b{color:var(--gold-soft);font-weight:500;font-size:13px;letter-spacing:1px;flex:0 0 auto}
+.nm span{color:#6f6659;font-size:9.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ph{position:relative;padding:0;border-radius:3px;overflow:hidden;border:1px solid #2b241c;
+  background:#0a0908;cursor:copy;transition:border-color .2s,box-shadow .2s}
+.ph img{width:100%;display:block;transition:opacity .15s}
+.ph:active img{opacity:.55}
+.ph .tag{position:absolute;left:3px;top:3px;font-size:9px;line-height:1.4;padding:1px 4px;
+  border-radius:2px;background:rgba(10,9,8,.74);letter-spacing:1px}
+.tag.up{color:#7fa87f}
+.tag.rev{color:#b5766b}
+.ph.done{border-color:rgba(201,162,39,.85);box-shadow:0 0 14px rgba(201,162,39,.3)}
+.note{max-width:1100px;margin:14px auto 0;padding:0 16px;font-size:10.5px;line-height:1.9;
+  color:#5f574c;letter-spacing:.4px}
+.note b{color:#8a7f70;font-weight:400}
+.backrow{max-width:1100px;margin:18px auto 0;padding:0 14px;display:flex;gap:10px;align-items:center}
+.backrow .ph{width:74px;flex:0 0 auto}
+.backrow .txt{font-size:11.5px;color:#8a7f70;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px);z-index:200;max-width:min(90vw,560px);
+  background:rgba(32,26,20,.97);border:1px solid rgba(201,162,39,.35);border-radius:6px;
+  padding:12px 16px;color:#d9cfbe;font-size:12px;line-height:1.7;letter-spacing:.4px;
+  opacity:0;pointer-events:none;transition:.28s ease;text-align:center;word-break:break-all;
+  box-shadow:0 10px 34px rgba(0,0,0,.6)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast em{font-style:normal;color:var(--gold-soft)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <h1>牌面链接</h1>
+    <div class="sub">正位 <b>images/</b>　逆位 <b>images1/</b>　共 <span id="cnt">78</span> 张</div>
+  </div>
+  <div class="sbar"><input id="q" type="search" placeholder="搜索牌名 / 英文 / 编号" autocomplete="off"></div>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<div class="backrow">
+  <div class="ph" id="backph" data-url="images/RWS_Tarot_1910_-_000_back.jpg" data-label="牌背">
+    <img src="images/thumb/RWS_Tarot_1910_-_000_back.jpg" alt="牌背">
+  </div>
+  <div class="txt">牌背 · 点击复制<br><span style="color:#5f574c">images/RWS_Tarot_1910_-_000_back.jpg</span></div>
+</div>
+
+<div class="note" id="note">
+  点击任意牌面即复制该图完整外链；<b>链接按当前访问域名生成</b>，可直接粘到文章或网页里。
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="cards-data.js"></script>
+<script>
+"use strict";
+(function () {
+  var CARDS = window.TAROT_CARDS || [];
+  var grid = document.getElementById('grid');
+  var base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+  var IS_FILE = location.protocol === 'file:';
+
+  if (IS_FILE) {
+    document.getElementById('note').innerHTML =
+      '现在是本地文件方式打开，复制到的是本地路径。' +
+      '<b>请用线上域名访问本页再复制</b>，得到的才是可直接使用的网址。';
+  }
+
+  var frag = document.createDocumentFragment();
+  CARDS.forEach(function (c) {
+    var it = document.createElement('article');
+    it.className = 'it';
+    it.dataset.k = (c.cn + ' ' + c.en + ' ' + c.slug + ' ' + c.num).toLowerCase();
+
+    var up = 'images/' + c.file;
+    var rv = 'images1/' + c.file;
+
+    it.innerHTML =
+      '<div class="nm"><b>' + c.cn + '</b><span>' + c.en + '</span></div>' +
+      '<div class="pair">' +
+        '<div class="ph" data-url="' + up + '" data-label="正位 · ' + c.cn + '">' +
+          '<img loading="lazy" src="images/thumb/' + c.file + '" alt="">' +
+          '<span class="tag up">正</span>' +
+        '</div>' +
+        '<div class="ph" data-url="' + rv + '" data-label="逆位 · ' + c.cn + '">' +
+          '<img loading="lazy" src="images/thumb/' + c.file + '" alt="" style="transform:rotate(180deg)">' +
+          '<span class="tag rev">逆</span>' +
+        '</div>' +
+      '</div>';
+    frag.appendChild(it);
+  });
+  grid.appendChild(frag);
+  document.getElementById('cnt').textContent = CARDS.length;
+
+  /* ---------- 复制 ---------- */
+  var toastEl = document.getElementById('toast');
+  var timer = null;
+  function toast(html) {
+    toastEl.innerHTML = html;
+    toastEl.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-999px;left:-999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; },
+        function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function onClick(el) {
+    var url = base + el.dataset.url;
+    var label = el.dataset.label || '';
+    copy(url).then(function (ok) {
+      if (ok) {
+        el.classList.add('done');
+        setTimeout(function () { el.classList.remove('done'); }, 620);
+        toast('已复制 <em>' + label + '</em><br>' + url);
+      } else {
+        toast('复制失败，可长按图片另存或手动选择地址：<br>' + url);
+      }
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('.ph');
+    if (el) onClick(el);
+  });
+
+  /* 长按/右键不弹菜单，避免干扰 */
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target.closest('.ph')) e.preventDefault();
+  });
+
+  /* ---------- 搜索 ---------- */
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () {
+    var kw = this.value.trim().toLowerCase();
+    var items = grid.children;
+    for (var i = 0; i < items.length; i++) {
+      items[i].hidden = kw && items[i].dataset.k.indexOf(kw) === -1;
+    }
+  });
+})();
+</script>
+</body>
+</html>
