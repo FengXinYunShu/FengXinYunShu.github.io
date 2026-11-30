@@ -43,7 +43,7 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS
      1) 在 open_basedir 白名单内（本机白名单：.../web、.../sessions、/tmp）
      2) 在站点 web 根之外（否则整站同步/重传会被覆盖）
    所以放在 sessions 下的子目录。换站点只改这一行。 */
-$DATA_DIR    = '/srv/sites/fengxinyunshu.yahaizi.com/sessions/tarotdata';
+$DATA_DIR    = '../../../sessions/tarotdata';
 $DATA_FILE   = $DATA_DIR . '/records.php';
 
 /* 密码哈希：优先读 tarotdata/pass.txt（站点根之外，重新上传本文件不会丢），
@@ -231,11 +231,6 @@ if ($action === 'ping') {
     'exists'       => is_dir($DATA_DIR),
     'writable'     => is_writable($DATA_DIR),
     'file'         => is_file($DATA_FILE),
-    'php_user'     => php_user(),
-    'pass_src'     => !file_exists($PASS_FILE) ? 'inline'
-                      : (is_readable($PASS_FILE) ? 'pass.txt' : 'pass.txt(无读权限)'),
-    'open_basedir' => (string)ini_get('open_basedir'),
-    'php'          => PHP_VERSION
   ));
 }
 
