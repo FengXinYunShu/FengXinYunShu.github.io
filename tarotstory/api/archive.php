@@ -6,14 +6,19 @@
  *   1) 把本文件放到 tarotstory/api/archive.php
  *   2) 生成密码哈希，把结果粘到下面 PASS_HASH：
  *        php -r "echo password_hash('你的密码', PASSWORD_DEFAULT), PHP_EOL;"
- *   3) 确保 api/data/ 可写（一般自动创建；宝塔请给 www 用户写权限）
+ *   3) 数据目录默认在站点根之外（/www/wwwroot/tarotdata），整站重传不会被覆盖。
+ *      必须手动创建并授权（PHP 无法在 /www/wwwroot 下自己建目录）：
+ *        mkdir -p /www/wwwroot/tarotdata
+ *        chown www:www /www/wwwroot/tarotdata     # 宝塔的 PHP 运行用户是 www
+ *        chmod 755 /www/wwwroot/tarotdata
  *   4) 浏览器访问 api/archive.php?action=ping 看到 {"ok":true...} 即成功
+ *      返回里的 dir 是实际落盘路径，writable 必须是 true
  *
  * 安全：
  *   - 抽牌页写入必须带密码，密码只以哈希形式存在本文件里
  *   - 单次请求体 ≤ 4KB，总条数上限 3000，超过直接拒绝，防止被刷爆
  *   - 同一 IP 每小时最多 60 次写入；密码错误 10 次锁 10 分钟
- *   - 数据文件是 .php，就算被直接访问也只会输出空白
+ *   - 数据目录在 web 根之外，URL 不可达；文件本身也是 .php，双重保险
  */
 
 header('Content-Type: application/json; charset=utf-8');
@@ -21,7 +26,10 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
 /* ============ 配置 ============ */
-$PASS_HASH   = '$2y$12$Wt0s6BEmaf8oxSkedS..xutEK9OM.Xv8KDH4xMIe8dfxanFBrvouO';
+$PASS_HASH   = '$2y$12$TntjmrjtW1JgOLcVS1WooOga7fUTimO8f/DfoZblj4LOY1TRNMCWS';
+/* 数据目录：故意放在站点根之外，避免整站同步/重传时被覆盖。
+   站点是 /www/wwwroot/example.com 时，数据落在 /www/wwwroot/tarotdata。
+   换服务器或换路径，只改这一行（写绝对路径）。 */
 $DATA_DIR    = '../../../tarotdata';
 $DATA_FILE   = $DATA_DIR . '/records.php';
 $MAX_RECORDS = 365000;     // 档案总条数上限
@@ -42,6 +50,15 @@ function fail($code, $msg, $http = 400) {
 }
 function client_ip() {
   return isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '0.0.0.0';
+}
+/** 当前 PHP 进程的运行用户（多站点独立用户时用来确定该 chown 给谁） */
+function php_user() {
+  if (function_exists('posix_geteuid') && function_exists('posix_getpwuid')) {
+    $u = @posix_getpwuid(posix_geteuid());
+    if ($u && isset($u['name'])) return $u['name'];
+  }
+  $n = @get_current_user();
+  return $n ? $n : 'unknown';
 }
 
 /** 滑动窗口限流：返回 true 表示放行 */
@@ -175,19 +192,36 @@ function clean_record($r) {
 $action = isset($_GET['action']) ? $_GET['action'] : 'save';
 $ip = client_ip();
 
-/* 数据目录 */
-if (!is_dir($DATA_DIR)) @mkdir($DATA_DIR, 0755, true);
-if (!is_file($DATA_FILE)) @file_put_contents($DATA_FILE, "<?php exit; ?>\n");
-
-/* ---------- 健康检查（无需密码，部署后先点这个） ---------- */
+/* ---------- 健康检查（不写盘、不需要密码，权限出错时也能照常返回） ---------- */
 if ($action === 'ping') {
-  $all = read_records($DATA_FILE);
   out(array(
-    'ok'         => true,
-    'configured' => $PASS_HASH !== 'PASTE_HASH_HERE',
-    'count'      => count($all),
-    'max'        => $MAX_RECORDS
+    'ok'           => true,
+    'configured'   => $PASS_HASH !== 'PASTE_HASH_HERE',
+    'count'        => is_file($DATA_FILE) ? count(read_records($DATA_FILE)) : 0,
+    'max'          => $MAX_RECORDS,
+    'dir'          => $DATA_DIR,
+    'exists'       => is_dir($DATA_DIR),
+    'writable'     => is_writable($DATA_DIR),
+    'file'         => is_file($DATA_FILE),
+    'php_user'     => php_user(),
+    'open_basedir' => (string)ini_get('open_basedir'),
+    'php'          => PHP_VERSION
   ));
+}
+
+/* 数据目录（放在 ping 之后：权限不对时先看到诊断信息，而不是一句 io 错误） */
+if (!is_dir($DATA_DIR)) {
+  @mkdir($DATA_DIR, 0755, true);
+  if (!is_dir($DATA_DIR)) {
+    fail('setup', '数据目录不存在且无法创建：' . $DATA_DIR
+      . '（父目录属 root，需 root 手动 mkdir 后 chown 给 ' . php_user() . '）', 500);
+  }
+}
+if (!is_file($DATA_FILE)) {
+  if (@file_put_contents($DATA_FILE, "<?php exit; ?>\n") === false) {
+    fail('setup', '数据文件无法写入：' . $DATA_FILE
+      . '（当前 PHP 用户是 ' . php_user() . '，请 chown 给该用户）', 500);
+  }
 }
 
 if ($PASS_HASH === 'PASTE_HASH_HERE') {
@@ -257,7 +291,7 @@ if ($action === 'save') {
   }
 
   $fh = @fopen($DATA_FILE, 'ab');
-  if (!$fh) fail('io', '写不进去，检查 api/data/ 权限', 500);
+  if (!$fh) fail('io', '写不进去，检查 ' . $DATA_DIR . ' 的权限（需 PHP 运行用户可写）', 500);
   flock($fh, LOCK_EX);
   fwrite($fh, json_encode($rec, JSON_UNESCAPED_UNICODE) . "\n");
   fflush($fh);
