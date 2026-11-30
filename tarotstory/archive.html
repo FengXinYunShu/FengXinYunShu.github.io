@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#100e0c">
+<meta name="robots" content="noindex">
+<title>档案 · 七牌阵</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--gold:#c9a227;--gold2:#e3c877;--line:#3a3026}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(120% 70% at 50% -10%,#2a2017 0%,#14100d 45%,#0c0a09 78%);
+  color:#eee6d9;min-height:100vh;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+
+header{position:sticky;top:0;z-index:10;background:rgba(16,14,12,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:14px 16px 12px}
+.hrow{max-width:860px;margin:0 auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:18px;font-weight:600;
+  letter-spacing:6px;color:var(--gold2)}
+.stat{font-size:10.5px;letter-spacing:1px;color:#6f6659}
+.stat b{color:#a2967f;font-weight:400}
+.stat .mode{margin-left:6px;color:#5f574c}
+
+.list{max-width:860px;margin:0 auto;padding:12px 14px 0;display:flex;flex-direction:column;gap:7px}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;
+  width:100%;text-align:left;padding:10px 12px;border-radius:6px;
+  background:linear-gradient(180deg,#1b1714,#171310);border:1px solid #2b241c;
+  transition:border-color .2s,background .2s}
+.row:hover{border-color:rgba(201,162,39,.4);background:#1d1814}
+.row .no{font-size:10px;color:#5f574c;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.row .mid{min-width:0}
+.row .tm{font-size:12.5px;color:#ded3c1;letter-spacing:.4px;font-variant-numeric:tabular-nums}
+.row .cd{display:inline-block;margin-left:10px;padding:1px 6px;border:1px solid #3a3026;border-radius:2px;
+  background:#141110;font-size:9.5px;color:#b8a98f;letter-spacing:1.5px;vertical-align:1px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.row .nm{margin-top:3px;font-size:11px;color:#8d8272;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nm i{font-style:normal;color:#b5766b}
+.row .go{font-size:10px;color:#6f6659;letter-spacing:1px}
+
+.empty{max-width:860px;margin:60px auto;text-align:center;color:#6f6659;font-size:12.5px;line-height:2.2;padding:0 24px}
+.empty b{color:#a2967f;font-weight:400}
+
+.pager{max-width:860px;margin:18px auto 0;padding:0 14px;display:flex;justify-content:center;
+  align-items:center;gap:14px;font-size:11.5px;color:#8a7f70}
+.pager button{padding:8px 16px;border:1px solid #332b22;border-radius:3px;color:#b3a794;font-size:11.5px;
+  letter-spacing:1px;transition:.2s}
+.pager button:hover:not(:disabled){border-color:rgba(201,162,39,.5);color:var(--gold2)}
+.pager button:disabled{opacity:.3;cursor:default}
+.pager .pg{letter-spacing:1px;font-variant-numeric:tabular-nums}
+
+/* ---------- 还原浮层 ---------- */
+#view{position:fixed;inset:0;z-index:60;background:rgba(6,5,4,.97);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:16px 12px 24px;overflow:auto}
+#view .vhead{width:min(94vw,560px);display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;color:#7a7060;letter-spacing:1px;margin-bottom:4px}
+#view .vhead b{color:var(--gold2);font-weight:400;letter-spacing:2px}
+#view .vhead .x{font-size:20px;color:#7a7060;line-height:1;padding:2px 6px}
+.vstage{position:relative;width:min(92vw,520px);aspect-ratio:1/1;margin:6px 0 4px}
+.halo{position:absolute;left:50%;top:50.5%;width:69%;aspect-ratio:1/1;transform:translate(-50%,-50%);
+  border-radius:50%;border:1px solid rgba(201,162,39,.14);
+  box-shadow:inset 0 0 90px rgba(201,162,39,.05);pointer-events:none}
+.card{position:absolute;transform:translate(-50%,-50%);width:14.98%;aspect-ratio:1100/1920;
+  border-radius:4px;overflow:hidden;background:#0a0908;
+  box-shadow:0 9px 22px rgba(0,0,0,.62),0 0 0 1px rgba(201,162,39,.24)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card.c{width:19.2%;z-index:3;cursor:zoom-in;
+  box-shadow:0 0 36px rgba(201,162,39,.2),0 12px 30px rgba(0,0,0,.72),0 0 0 1px rgba(201,162,39,.42)}
+.vmeta{width:min(92vw,560px);margin-top:10px;border-top:1px solid rgba(201,162,39,.18);padding-top:12px;
+  display:flex;flex-direction:column;gap:6px;font-size:11.5px}
+.vmeta .r{display:flex;gap:12px}
+.vmeta .k{flex:0 0 52px;color:#736a5d;letter-spacing:2px;font-size:10.5px}
+.vmeta .v{color:#cfc4b1;word-break:break-all}
+.vmeta .v em{font-style:normal;color:var(--gold2);letter-spacing:1.2px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.vhint{margin-top:10px;font-size:10px;color:#5a534a;letter-spacing:1.5px}
+.vlist{width:min(92vw,560px);display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px}
+.vlist a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#8d8272;
+  padding:4px 2px;border-radius:4px}
+.vlist a:hover{background:rgba(201,162,39,.07);color:var(--gold2)}
+.vlist img{width:100%;border-radius:2.5px;display:block;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.vlist img.rv{transform:rotate(180deg)}
+
+/* 纯净模式 */
+#view.pure{background:#0a0908;justify-content:center;overflow:hidden}
+#view.pure .vhead,#view.pure .vmeta,#view.pure .vhint,#view.pure .vlist{display:none}
+#view.pure .vstage{width:min(96vw,96svh);margin:0}
+
+@media(min-width:760px){
+  .vstage{width:min(88vw,560px)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <h1>档案</h1>
+    <div class="stat">共 <b id="total">—</b> 阵　每页 50<span class="mode" id="mode"></span></div>
+  </div>
+</header>
+
+<div class="list" id="list"></div>
+<div class="empty" id="empty" hidden>
+  还没有记录。<br>在抽牌页成阵后点 <b>存入档案</b>，这里就会出现。
+</div>
+<nav class="pager" id="pager" hidden></nav>
+
+<div id="view" hidden></div>
+
+<script src="cards-data.js"></script>
+<script src="arch-data.js"></script>
+<script>
+"use strict";
+(function () {
+  var CARDS = window.TAROT_CARDS || [];
+  var PER = 50;
+  var MODE = 'api';
+  var PAGE = 1;
+  var state = { total: 0, pages: 1, items: [] };
+
+  var $ = function (s) { return document.querySelector(s); };
+
+  function pad(n, w) { n = String(n); while (n.length < (w || 2)) n = '0' + n; return n; }
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+      ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function fmtFull(ts) {
+    var d = new Date(ts);
+    return fmtTime(ts) + ':' + pad(d.getSeconds()) + '.' + pad(d.getMilliseconds(), 3);
+  }
+
+  /* ---------------- 取数据 ---------------- */
+  function staticPage(n) {
+    var all = (window.TAROT_ARCH || []).filter(function (r) {
+      return r && r.t && r.code && r.cards && r.cards.length === 7;
+    }).slice().sort(function (a, b) { return b.t - a.t; });
+    var pages = Math.max(1, Math.ceil(all.length / PER));
+    n = Math.min(Math.max(1, n), pages);
+    return {
+      ok: true, total: all.length, page: n, pages: pages,
+      items: all.slice((n - 1) * PER, n * PER)
+    };
+  }
+
+  function load(n) {
+    return fetch('api/archive.php?action=list&page=' + n, { cache: 'no-store' })
+      .then(function (r) {
+        var ct = r.headers.get('content-type') || '';
+        if (!/json/i.test(ct)) throw new Error('no-api');
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j.ok) throw new Error(j.msg || '接口错误');
+        MODE = 'api';
+        if (!window.__apiNoted) {
+          window.__apiNoted = true;
+          $('#mode').textContent = '· 接口模式';
+        }
+        return j;
+      })
+      .catch(function (e) {
+        if (e.message !== 'no-api') {
+          $('#list').innerHTML = '';
+          $('#empty').hidden = false;
+          $('#empty').innerHTML = '读取失败：<b>' + e.message + '</b><br>检查 api/archive.php 是否上传、密码是否已配置。';
+          $('#pager').hidden = true;
+          throw e;
+        }
+        MODE = 'static';
+        $('#mode').textContent = '· 静态文件模式（arch-data.js）';
+        return staticPage(n);
+      });
+  }
+
+  /* ---------------- 列表 ---------------- */
+  function cardLabel(idx, rev) {
+    var c = CARDS[idx];
+    return c ? (c.cn + (rev ? '（逆）' : '')) : '?';
+  }
+
+  function render(j) {
+    state = j;
+    var list = $('#list');
+    list.innerHTML = '';
+    $('#total').textContent = j.total;
+    $('#empty').hidden = j.total > 0;
+    if (!j.total) { $('#pager').hidden = true; return; }
+
+    var base = j.total - ((j.page - 1) * PER);
+    j.items.forEach(function (it, k) {
+      var no = base - k;
+      var names = (it.cards || []).map(function (c, i) {
+        var r = it.rev && it.rev[i];
+        return r ? '<i>' + cardLabel(c, 1) + '</i>' : cardLabel(c, 0);
+      }).join(' · ');
+
+      var b = document.createElement('button');
+      b.className = 'row';
+      b.type = 'button';
+      b.innerHTML =
+        '<span class="no">#' + no + '</span>' +
+        '<span class="mid">' +
+          '<span class="tm">' + fmtTime(it.t) + '</span>' +
+          '<span class="cd">' + it.code + '</span>' +
+          '<div class="nm">' + names + '</div>' +
+        '</span>' +
+        '<span class="go">还原 →</span>';
+      b.addEventListener('click', function () { show(it, no); });
+      list.appendChild(b);
+    });
+
+    /* 分页 */
+    var pager = $('#pager');
+    pager.hidden = j.pages <= 1;
+    pager.innerHTML = '';
+    var prev = document.createElement('button');
+    prev.textContent = '上一页';
+    prev.disabled = j.page <= 1;
+    prev.addEventListener('click', function () { go(j.page - 1); });
+    var label = document.createElement('span');
+    label.className = 'pg';
+    label.textContent = j.page + ' / ' + j.pages;
+    var next = document.createElement('button');
+    next.textContent = '下一页';
+    next.disabled = j.page >= j.pages;
+    next.addEventListener('click', function () { go(j.page + 1); });
+    pager.appendChild(prev); pager.appendChild(label); pager.appendChild(next);
+  }
+
+  function go(n) {
+    load(n).then(function (j) { PAGE = j.page; render(j); window.scrollTo(0, 0); }).catch(function () {});
+  }
+
+  /* ---------------- 还原 ---------------- */
+  function ringSlots(it) {
+    var ring = (it.ring && it.ring.length === 2) ? it.ring : [0, 1];
+    var out = [];
+    for (var k = 0; k < 6; k++) out.push(((ring[0] + k * ring[1]) % 6 + 6) % 6);
+    return out;
+  }
+
+  function ringHTML(it) {
+    var slots = ringSlots(it);
+
+    return (it.cards || []).map(function (ci, i) {
+      var c = CARDS[ci];
+      if (!c) return '';
+      var isC = i === 6;
+      var ang = (-90 + (isC ? 0 : slots[i]) * 60) * Math.PI / 180;
+      var R = isC ? 0 : 34.5;
+      var x = (50 + R * Math.cos(ang)).toFixed(3);
+      var y = (50.5 + R * Math.sin(ang)).toFixed(3);
+      var w = isC ? 19.2 : 14.98;
+      var rev = it.rev && it.rev[i];
+      var src = (rev ? 'images1/' : 'images/') + c.file;
+      return '<div class="card' + (isC ? ' c' : '') + '" style="left:' + x + '%;top:' + y + '%;width:' + w + '%">' +
+        '<img src="' + src + '" alt=""></div>';
+    }).join('');
+  }
+
+  function show(it, no) {
+    var srcTxt = it.src === 'drand' ? 'drand 信标 #' + it.round
+      : it.src === 'random.org' ? 'random.org 大气噪声' : '本地 CSPRNG';
+
+    var names = (it.cards || []).map(function (c, i) {
+      return cardLabel(c, it.rev && it.rev[i]);
+    });
+
+    var thumbs = (it.cards || []).map(function (ci, i) {
+      var c = CARDS[ci];
+      if (!c) return '';
+      var rev = it.rev && it.rev[i];
+      return '<a href="cards/' + c.slug + '.html" title="' + c.cn + '">' +
+        '<img class="' + (rev ? 'rv' : '') + '" src="images/thumb/' + c.file + '" alt="">' +
+        '<span>' + ['①','②','③','④','⑤','⑥','⑦'][i] + '</span></a>';
+    }).join('');
+
+    var v = $('#view');
+    v.className = 'view';
+    v.innerHTML =
+      '<div class="vhead">' +
+        '<span><b>第 ' + no + ' 阵</b>　' + fmtFull(it.t) + '</span>' +
+        '<button class="x" type="button" aria-label="关闭">×</button>' +
+      '</div>' +
+      '<div class="vstage"><div class="halo"></div>' + ringHTML(it) + '</div>' +
+      '<div class="vmeta">' +
+        '<div class="r"><span class="k">随机码</span><span class="v"><em>' + it.code + '</em>　' + srcTxt + '</span></div>' +
+        '<div class="r"><span class="k">取牌位</span><span class="v">' +
+          (it.picks || []).map(function (p) { return pad(p[0] + 1); }).join(' · ') + '</span></div>' +
+        '<div class="r"><span class="k">牌　面</span><span class="v">' + names.join('　') + '</span></div>' +
+      '</div>' +
+      '<div class="vhint">轻触中心牌 · 只看牌阵</div>' +
+      '<div class="vlist">' + thumbs + '</div>';
+    v.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  /* 浮层交互只绑一次，避免重复累积 */
+  var viewEl = document.getElementById('view');
+  viewEl.addEventListener('click', function (e) {
+    if (e.target.closest('.x')) { close(); return; }
+    if (e.target.closest('.card.c')) { viewEl.classList.toggle('pure'); return; }
+    if (viewEl.classList.contains('pure')) { viewEl.classList.remove('pure'); return; }
+    if (e.target === viewEl) close();
+  });
+
+  function close() {
+    var v = $('#view');
+    v.hidden = true;
+    v.innerHTML = '';
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var v = $('#view');
+    if (v.hidden) return;
+    if (v.classList.contains('pure')) v.classList.remove('pure');
+    else close();
+  });
+
+  go(1);
+})();
+</script>
+</body>
+</html>

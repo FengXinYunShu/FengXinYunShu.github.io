@@ -234,6 +234,32 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .modal .mbar{display:flex;gap:10px}
 .modal .mbar .btn{padding:11px 22px;font-size:12.5px;letter-spacing:2px}
 .modal .mhint{color:#7d7367;font-size:11px;letter-spacing:1px;text-align:center;margin:0}
+
+/* ---------------- 档案弹层 ---------------- */
+.archbox{
+  width:min(92vw,380px);background:linear-gradient(180deg,#1d1814,#15110e);
+  border:1px solid #3a3026;border-radius:8px;padding:22px 20px 18px;
+  box-shadow:0 24px 60px rgba(0,0,0,.7);text-align:center;
+}
+.archbox h2{
+  margin:0 0 8px;font-family:"Songti SC","Noto Serif SC",Georgia,serif;
+  font-size:17px;font-weight:600;letter-spacing:4px;color:var(--gold-soft);
+}
+.archbox .tip{margin:0 0 16px;font-size:11px;line-height:1.85;color:#8a7f70;letter-spacing:.3px}
+.archbox input[type=password]{
+  width:100%;padding:11px 13px;border-radius:4px;border:1px solid #3a3026;
+  background:#0f0c0a;color:var(--text);font:inherit;font-size:13px;letter-spacing:2px;outline:none;
+}
+.archbox input[type=password]:focus{border-color:rgba(201,162,39,.6)}
+.archbox .mem{
+  display:flex;align-items:center;gap:7px;justify-content:center;
+  margin:12px 0 16px;font-size:11px;color:#8a7f70;
+}
+.archbox .mbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.archbox .mbar .btn{padding:10px 16px;font-size:12px;letter-spacing:2px}
+.archbox .msg{min-height:16px;margin:12px 0 0;font-size:11px;line-height:1.7;color:#8a7f70}
+.archbox .msg.ok{color:#7fa87f}
+.archbox .msg.err{color:#b5766b}
 </style>
 </head>
 <body>
@@ -274,6 +300,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     <button id="btnForm" class="btn primary" hidden>成　阵</button>
     <button id="btnExport" class="btn primary" hidden>保存图片</button>
     <button id="btnHtml" class="btn primary" hidden>保存网页</button>
+    <button id="btnArch" class="btn primary" hidden>存入档案</button>
     <button id="btnAgain" class="btn ghost" hidden>重新抽牌</button>
   </div>
   <div class="result" id="result"></div>
@@ -290,6 +317,22 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     <button id="mclose" class="btn">关闭</button>
   </div>
   <p class="mhint">手机若未自动保存，长按上方图片可存入相册</p>
+</div>
+
+<!-- ============ 档案弹层 ============ -->
+<div class="modal" id="archModal" hidden>
+  <div class="archbox">
+    <h2>存入档案</h2>
+    <p class="tip">只有通过密码校验的记录才会写进服务器。<br>抽牌本身不需要密码。</p>
+    <input id="archPwd" type="password" placeholder="档案密码" autocomplete="current-password">
+    <label class="mem"><input type="checkbox" id="archMem" checked> 在本机记住</label>
+    <div class="mbar">
+      <button id="archOk" class="btn primary">存　入</button>
+      <button id="archCopy" class="btn">复制记录</button>
+      <button id="archCancel" class="btn">取消</button>
+    </div>
+    <p class="msg" id="archMsg"></p>
+  </div>
 </div>
 
 <script src="cards-data.js"></script>
@@ -778,6 +821,7 @@ function formRing() {
     setTimeout(() => {
       $('#btnExport').hidden = false;
       $('#btnHtml').hidden = false;
+      $('#btnArch').hidden = false;
       $('#btnAgain').hidden = false;
       renderResult();
       renderProof();
@@ -1270,6 +1314,121 @@ $('#btnHtml').addEventListener('click', async () => {
     btn.disabled = false;
     btn.textContent = '保存网页';
   }
+});
+
+/* =========================================================
+   12. 存入档案（密码由服务端校验，前端只负责发记录）
+   ========================================================= */
+function buildRecord() {
+  return {
+    v: 1,
+    t: state.picks[6].time,
+    code: state.hash8,
+    seed: state.seedHex,
+    src: state.src,
+    round: state.round || 0,
+    ring: [state.ringStart, state.ringDir],
+    rev: state.reversed.map(b => b ? 1 : 0),
+    picks: state.picks.map(p => [p.pos, p.time]),
+    cards: state.picks.map(p => p.card)
+  };
+}
+
+function archMsg(text, cls) {
+  const el = $('#archMsg');
+  el.textContent = text;
+  el.className = 'msg' + (cls ? ' ' + cls : '');
+}
+
+function openArch() {
+  $('#archModal').hidden = false;
+  archMsg('记录约 300 字节：种子 + 七次点选，不含牌图');
+  const saved = localStorage.getItem('tarot.arch.pwd');
+  if (saved) { $('#archPwd').value = saved; $('#archMem').checked = true; }
+  setTimeout(() => $('#archPwd').focus(), 80);
+}
+
+function closeArch() {
+  $('#archModal').hidden = true;
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => true, () => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:-999px;left:-999px;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  return ok;
+}
+
+$('#btnArch').addEventListener('click', openArch);
+$('#archCancel').addEventListener('click', closeArch);
+$('#archModal').addEventListener('click', e => {
+  if (e.target.id === 'archModal') closeArch();
+});
+$('#archPwd').addEventListener('keydown', e => {
+  if (e.key === 'Enter') $('#archOk').click();
+});
+
+$('#archOk').addEventListener('click', async () => {
+  const pwd = $('#archPwd').value.trim();
+  if (!pwd) { archMsg('请输入档案密码', 'err'); return; }
+
+  const btn = $('#archOk');
+  btn.disabled = true;
+  archMsg('正在写入…');
+  try {
+    const r = await fetch('api/archive.php?action=save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pwd: pwd, rec: buildRecord() })
+    });
+
+    let j = null;
+    try { j = await r.json(); } catch (e) { j = null; }
+    if (!j) {
+      throw new Error('接口没有返回 JSON（HTTP ' + r.status + '），可能没上传 api/ 或站点没有 PHP');
+    }
+
+    if (!j.ok) {
+      if (j.err === 'auth') { archMsg('密码不正确', 'err'); return; }
+      if (j.err === 'setup') { archMsg('接口还没配置密码，见 api/archive.php 顶部说明', 'err'); return; }
+      if (j.err === 'full') { archMsg(j.msg, 'err'); return; }
+      archMsg(j.msg || '存入失败', 'err');
+      return;
+    }
+
+    if ($('#archMem').checked) localStorage.setItem('tarot.arch.pwd', pwd);
+    else localStorage.removeItem('tarot.arch.pwd');
+
+    archMsg(j.dup
+      ? '这条已经在档案里了（共 ' + j.total + ' 条）'
+      : '已存入档案（共 ' + j.total + ' 条）', 'ok');
+    setTimeout(closeArch, 1100);
+  } catch (e) {
+    archMsg('没有连上档案接口：' + e.message + '　可点「复制记录」手动归档', 'err');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#archCopy').addEventListener('click', () => {
+  const line = JSON.stringify(buildRecord()) + ',';
+  copyText(line).then(ok => {
+    if (ok) archMsg('已复制，粘到 arch-data.js 的数组里即可', 'ok');
+    else archMsg('复制失败，请手动选中下面的记录', 'err');
+  });
 });
 
 $('#mclose').addEventListener('click', () => { $('#modal').hidden = true; });
