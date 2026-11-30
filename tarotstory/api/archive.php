@@ -226,8 +226,6 @@ if ($action === 'ping') {
     'ok'           => true,
     'configured'   => $PASS_HASH !== 'PASTE_HASH_HERE',
     'count'        => is_file($DATA_FILE) ? count(read_records($DATA_FILE)) : 0,
-    'max'          => $MAX_RECORDS,
-    'dir'          => $DATA_DIR,
     'exists'       => is_dir($DATA_DIR),
     'writable'     => is_writable($DATA_DIR),
     'file'         => is_file($DATA_FILE),
