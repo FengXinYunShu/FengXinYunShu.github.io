@@ -4,8 +4,10 @@
  *
  * 部署：
  *   1) 把本文件放到 tarotstory/api/archive.php
- *   2) 生成密码哈希，把结果粘到下面 PASS_HASH：
- *        php -r "echo password_hash('你的密码', PASSWORD_DEFAULT), PHP_EOL;"
+ *   2) 设置密码（二选一，推荐第一个，更新本文件不会丢密码）：
+ *        php -r "echo password_hash('你的密码', PASSWORD_DEFAULT);" > /www/wwwroot/tarotdata/pass.txt
+ *        chown www:www /www/wwwroot/tarotdata/pass.txt
+ *      或把上面命令的输出粘到下面 PASS_HASH 的引号里
  *   3) 数据目录默认在站点根之外（/www/wwwroot/tarotdata），整站重传不会被覆盖。
  *      必须手动创建并授权（PHP 无法在 /www/wwwroot 下自己建目录）：
  *        mkdir -p /www/wwwroot/tarotdata
@@ -26,13 +28,27 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
 /* ============ 配置 ============ */
-$PASS_HASH   = '$2y$12$TntjmrjtW1JgOLcVS1WooOga7fUTimO8f/DfoZblj4LOY1TRNMCWS';
 /* 数据目录：故意放在站点根之外，避免整站同步/重传时被覆盖。
    站点是 /www/wwwroot/example.com 时，数据落在 /www/wwwroot/tarotdata。
    换服务器或换路径，只改这一行（写绝对路径）。 */
-$DATA_DIR    = '../../../tarotdata';
+$DATA_DIR    = '/srv/sites/fengxinyunshu.yahaizi.com/tarotdata';
 $DATA_FILE   = $DATA_DIR . '/records.php';
-$MAX_RECORDS = 365000;     // 档案总条数上限
+
+/* 密码哈希：优先读 tarotdata/pass.txt（站点根之外，重新上传本文件不会丢），
+   没有这个文件才用下面的常量。
+   生成：php -r "echo password_hash('你的密码', PASSWORD_DEFAULT);" > /www/wwwroot/tarotdata/pass.txt
+   之后更新 archive.php 不用再动密码。 */
+$PASS_FILE   = $DATA_DIR . '/pass.txt';
+$PASS_HASH   = 'PASTE_HASH_HERE';
+if (is_readable($PASS_FILE)) {
+  $raw = @file_get_contents($PASS_FILE);
+  if ($raw !== false) {
+    $raw = trim(preg_replace('/^\xEF\xBB\xBF/', '', $raw));
+    if ($raw !== '' && $raw[0] !== '#') $PASS_HASH = $raw;
+  }
+}
+
+$MAX_RECORDS = 3000;     // 档案总条数上限
 $MAX_BODY    = 4096;     // 单条记录请求体上限（字节）
 $PER_PAGE    = 50;       // 档案页每页条数
 $WRITE_PER_HOUR = 60;    // 单 IP 每小时写入次数
@@ -204,6 +220,8 @@ if ($action === 'ping') {
     'writable'     => is_writable($DATA_DIR),
     'file'         => is_file($DATA_FILE),
     'php_user'     => php_user(),
+    'pass_src'     => !file_exists($PASS_FILE) ? 'inline'
+                      : (is_readable($PASS_FILE) ? 'pass.txt' : 'pass.txt(无读权限)'),
     'open_basedir' => (string)ini_get('open_basedir'),
     'php'          => PHP_VERSION
   ));
