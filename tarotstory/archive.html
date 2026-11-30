@@ -117,12 +117,14 @@ h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:18px
 
 <div id="view" hidden></div>
 
+<script src="arch-api.js"></script>
 <script src="cards-data.js"></script>
 <script src="arch-data.js"></script>
 <script>
 "use strict";
 (function () {
   var CARDS = window.TAROT_CARDS || [];
+  var ARCH_API = String(window.TAROT_API || '').trim() || 'api/archive.php';
   var PER = 50;
   var MODE = 'api';
   var PAGE = 1;
@@ -155,7 +157,7 @@ h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:18px
   }
 
   function load(n) {
-    return fetch('api/archive.php?action=list&page=' + n, { cache: 'no-store' })
+    return fetch(ARCH_API + '?action=list&page=' + n, { cache: 'no-store' })
       .then(function (r) {
         var ct = r.headers.get('content-type') || '';
         if (!/json/i.test(ct)) throw new Error('no-api');

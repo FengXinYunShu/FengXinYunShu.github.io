@@ -4,20 +4,20 @@
  *
  * 部署：
  *   1) 把本文件放到 tarotstory/api/archive.php
- *   2) 设置密码（二选一，推荐第一个，更新本文件不会丢密码）：
- *        php -r "echo password_hash('你的密码', PASSWORD_DEFAULT);" > /www/wwwroot/tarotdata/pass.txt
- *        chown www:www /www/wwwroot/tarotdata/pass.txt
+ *   2) 先建数据目录（位置见下方 $DATA_DIR 的注释，必须在 open_basedir 白名单内），
+ *      并授权给站点 PHP 用户（用 ?action=ping 的 php_user 字段确认是谁）：
+ *        mkdir -p <$DATA_DIR>
+ *        chown <用户>:<用户> <$DATA_DIR>
+ *        chmod 750 <$DATA_DIR>
+ *   3) 设置密码（推荐第一个，更新本文件不会丢密码）：
+ *        php -r 'echo password_hash("你的密码", PASSWORD_DEFAULT);' > <$DATA_DIR>/pass.txt
+ *        chown <用户>:<用户> <$DATA_DIR>/pass.txt
  *      或把上面命令的输出粘到下面 PASS_HASH 的引号里
- *   3) 数据目录默认在站点根之外（/www/wwwroot/tarotdata），整站重传不会被覆盖。
- *      必须手动创建并授权（PHP 无法在 /www/wwwroot 下自己建目录）：
- *        mkdir -p /www/wwwroot/tarotdata
- *        chown www:www /www/wwwroot/tarotdata     # 宝塔的 PHP 运行用户是 www
- *        chmod 755 /www/wwwroot/tarotdata
- *   4) 浏览器访问 api/archive.php?action=ping 看到 {"ok":true...} 即成功
- *      返回里的 dir 是实际落盘路径，writable 必须是 true
+ *   4) 浏览器访问 api/archive.php?action=ping，确认：
+ *        exists:true  writable:true  configured:true  pass_src:"pass.txt"
  *
  * 安全：
- *   - 抽牌页写入必须带密码，密码只以哈希形式存在本文件里
+ *   - 抽牌页写入必须带密码，密码只以哈希形式存在（本文件或 pass.txt）
  *   - 单次请求体 ≤ 4KB，总条数上限 3000，超过直接拒绝，防止被刷爆
  *   - 同一 IP 每小时最多 60 次写入；密码错误 10 次锁 10 分钟
  *   - 数据目录在 web 根之外，URL 不可达；文件本身也是 .php，双重保险
@@ -27,11 +27,23 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
+/* 跨域：页面可能托管在 GitHub Pages、本地文件或别的域名，都要能调进来。
+   放行任意来源不影响安全——写入仍然要密码，读取本来就是公开的。 */
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
+header('Access-Control-Max-Age: 86400');
+if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+  http_response_code(204);
+  exit;
+}
+
 /* ============ 配置 ============ */
-/* 数据目录：故意放在站点根之外，避免整站同步/重传时被覆盖。
-   站点是 /www/wwwroot/example.com 时，数据落在 /www/wwwroot/tarotdata。
-   换服务器或换路径，只改这一行（写绝对路径）。 */
-$DATA_DIR    = '/srv/sites/fengxinyunshu.yahaizi.com/tarotdata';
+/* 数据目录：必须同时满足两条——
+     1) 在 open_basedir 白名单内（本机白名单：.../web、.../sessions、/tmp）
+     2) 在站点 web 根之外（否则整站同步/重传会被覆盖）
+   所以放在 sessions 下的子目录。换站点只改这一行。 */
+$DATA_DIR    = '/srv/sites/fengxinyunshu.yahaizi.com/sessions/tarotdata';
 $DATA_FILE   = $DATA_DIR . '/records.php';
 
 /* 密码哈希：优先读 tarotdata/pass.txt（站点根之外，重新上传本文件不会丢），
@@ -48,7 +60,7 @@ if (is_readable($PASS_FILE)) {
   }
 }
 
-$MAX_RECORDS = 3000;     // 档案总条数上限
+$MAX_RECORDS = 360000;     // 档案总条数上限
 $MAX_BODY    = 4096;     // 单条记录请求体上限（字节）
 $PER_PAGE    = 50;       // 档案页每页条数
 $WRITE_PER_HOUR = 60;    // 单 IP 每小时写入次数

@@ -335,10 +335,13 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   </div>
 </div>
 
+<script src="arch-api.js"></script>
 <script src="cards-data.js"></script>
 <script>
 "use strict";
 
+/* 档案接口地址：同站用相对路径，跨站由 arch-api.js 指定绝对地址 */
+const ARCH_API = String(window.TAROT_API || '').trim() || 'api/archive.php';
 /* =========================================================
    1. SHA-256（纯 JS，确保 http 环境也能用，不依赖 crypto.subtle）
    ========================================================= */
@@ -1389,7 +1392,7 @@ $('#archOk').addEventListener('click', async () => {
   btn.disabled = true;
   archMsg('正在写入…');
   try {
-    const r = await fetch('api/archive.php?action=save', {
+    const r = await fetch(ARCH_API + '?action=save', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ pwd: pwd, rec: buildRecord() })
