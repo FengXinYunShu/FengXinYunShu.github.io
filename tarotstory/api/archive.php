@@ -22,7 +22,7 @@ header('X-Content-Type-Options: nosniff');
 
 /* ============ 配置 ============ */
 $PASS_HASH   = '$2y$12$Wt0s6BEmaf8oxSkedS..xutEK9OM.Xv8KDH4xMIe8dfxanFBrvouO';
-$DATA_DIR    = __DIR__ . '/data';
+$DATA_DIR    = '/srv/sites/runhouwang.yahaizi.com/web/mdbox/www/tarotstory/api/data';
 $DATA_FILE   = $DATA_DIR . '/records.php';
 $MAX_RECORDS = 365000;     // 档案总条数上限
 $MAX_BODY    = 4096;     // 单条记录请求体上限（字节）
