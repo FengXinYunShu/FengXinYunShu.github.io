@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-11-30T23:42:51+08:00</updated>
+  <updated>2026-12-01T22:45:03+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol4.七牌阵.003，不死骑士</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/851ee29599.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/851ee29599.html</id>
+    <updated>2026-12-01T22:45:03+08:00</updated>
+    <category term="作品/自动续费失败Vol4"/>
+    <summary>不死骑士 17E1D427 “手执宝剑的人，将手中无剑的人，刺倒在地。” 我耳中响起了这样一句没有韵律，没有来由的话。我看到那左手擎着猎鹰的贵妇时，依稀明白了为什么我只看到她的冷漠。她的高傲的脸向来如此。在我记忆中如此，在我遗忘而再次相遇时</summary>
+  </entry>
   <entry>
     <title>Vol4.七牌阵.002，颠倒</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/0f38589276.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-14T23:32:26+08:00</updated>
     <category term="作品/自动续费失败Vol2"/>
     <summary>尚尔把坐在地板上，握着伊里拉失去温度的手，等着救护车到来。 伊里拉的手在变轻，有塑料的质感。尚尔把以为自己的感知系统出现故障了。他的感觉系统常常出一些小故障，有时候他吃热的米饭，嘴里会有一些有温度的鹅卵石的感觉，会把他吓一跳。 这一次他也被</summary>
-  </entry>
-  <entry>
-    <title>Vol2.022，止息者</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/196e054eac.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/196e054eac.html</id>
-    <updated>2026-11-13T09:56:56+08:00</updated>
-    <category term="作品/自动续费失败Vol2"/>
-    <summary>到了吃饭的时间，尚尔把还没有回家。 伊里拉从床上挣扎起来，他走路已经非常困难，几乎不能走路了。他心里却认为自己只是没有年轻的时候灵活。他的肌肉和骨骼都出现了一些严重的损伤。他走了两步，就用双手扶着桌子喘气。他还想继续走，腿开始发抖，随时会摔</summary>
   </entry>
 </feed>
