@@ -65,6 +65,10 @@ h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:18px
   font-size:11px;color:#7a7060;letter-spacing:1px;margin-bottom:4px}
 #view .vhead b{color:var(--gold2);font-weight:400;letter-spacing:2px}
 #view .vhead .x{font-size:20px;color:#7a7060;line-height:1;padding:2px 6px}
+#view .vhead .hactions{display:flex;align-items:center;gap:8px}
+#view .vhead .vexp{font-size:11px;letter-spacing:1px;color:var(--gold2);text-decoration:none;
+  border:1px solid rgba(201,162,39,.35);border-radius:3px;padding:3px 9px;white-space:nowrap}
+#view .vhead .vexp:hover{background:rgba(201,162,39,.12)}
 .vstage{position:relative;width:min(92vw,520px);aspect-ratio:1/1;margin:6px 0 4px}
 .halo{position:absolute;left:50%;top:50.5%;width:69%;aspect-ratio:1/1;transform:translate(-50%,-50%);
   border-radius:50%;border:1px solid rgba(201,162,39,.14);
@@ -272,6 +276,16 @@ h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:18px
     }).join('');
   }
 
+  /* 跳到抽牌页并还原同一副阵，那里才有导出图片/网页的完整能力 */
+  function exportHref(it) {
+    var slim = {
+      v: it.v || 1, t: it.t, code: it.code, seed: it.seed, src: it.src,
+      round: it.round || 0, ring: it.ring || [0, 1],
+      rev: it.rev || [], picks: it.picks || [], cards: it.cards || []
+    };
+    return 'draw.html#rec=' + encodeURIComponent(JSON.stringify(slim));
+  }
+
   function show(it, no) {
     var srcTxt = it.src === 'drand' ? 'drand 信标 #' + it.round
       : it.src === 'random.org' ? 'random.org 大气噪声' : '本地 CSPRNG';
@@ -294,7 +308,10 @@ h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:18px
     v.innerHTML =
       '<div class="vhead">' +
         '<span><b>第 ' + no + ' 阵</b>　' + fmtFull(it.t) + '</span>' +
-        '<button class="x" type="button" aria-label="关闭">×</button>' +
+        '<span class="hactions">' +
+          '<a class="vexp" href="' + exportHref(it) + '">导出</a>' +
+          '<button class="x" type="button" aria-label="关闭">×</button>' +
+        '</span>' +
       '</div>' +
       '<div class="vstage"><div class="halo"></div>' + ringHTML(it) + '</div>' +
       '<div class="vmeta">' +

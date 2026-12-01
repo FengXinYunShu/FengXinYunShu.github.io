@@ -548,6 +548,7 @@ const state = {
   reversed: [],        // 7 个布尔
   formed: false
 };
+let RESTORING = false;   // 从档案链接恢复时为 true：跳过洗牌/点选，直接成阵
 
 const $ = s => document.querySelector(s);
 
@@ -733,6 +734,21 @@ function buildStage() {
 
   $('#caption').textContent = '上六下一';
 
+  // 恢复模式：不做逐张翻牌动画，直接亮面后成阵
+  if (RESTORING) {
+    cardEls.forEach((el, i) => {
+      el.querySelector('.fi').classList.add('on');
+      if (state.reversed[i]) {
+        const img = el.querySelector('.front img');
+        img.style.transform = 'rotate(180deg)';
+        img.style.transformOrigin = '50% 50%';
+      }
+    });
+    $('#caption').textContent = '牌面已定 · 待成阵';
+    setTimeout(formRing, 260);
+    return;
+  }
+
   // 依次翻牌
   let k = 0;
   const flipNext = () => {
@@ -824,7 +840,7 @@ function formRing() {
     setTimeout(() => {
       $('#btnExport').hidden = false;
       $('#btnHtml').hidden = false;
-      $('#btnArch').hidden = false;
+      $('#btnArch').hidden = RESTORING;   // 已归档过的阵，不再提供“存入档案”
       $('#btnAgain').hidden = false;
       renderResult();
       renderProof();
@@ -1439,7 +1455,41 @@ $('#modal').addEventListener('click', e => {
   if (e.target.id === 'modal') $('#modal').hidden = true;
 });
 
-$('#btnAgain').addEventListener('click', () => location.reload());
+$('#btnAgain').addEventListener('click', () => {
+  // 去掉 #rec= 再重载，否则会又恢复到同一阵
+  location.href = location.pathname + location.search;
+});
+
+/* ---- 从档案恢复：draw.html#rec=<encodeURIComponent(JSON)> ---- */
+function tryRestoreFromHash() {
+  const m = (location.hash || '').match(/rec=([^&]+)/);
+  if (!m) return;
+
+  let rec = null;
+  try { rec = JSON.parse(decodeURIComponent(m[1])); } catch (e) { return; }
+  if (!rec || !Array.isArray(rec.cards) || rec.cards.length !== 7) return;
+  if (!Array.isArray(rec.picks) || rec.picks.length !== 7) return;
+  if (!rec.cards.every(c => Number.isInteger(c) && c >= 0 && c < CARDS.length)) return;
+
+  RESTORING = true;
+  state.picks = rec.cards.map((c, i) => ({
+    pos: Number(rec.picks[i][0]) || 0,
+    card: c,
+    time: Number(rec.picks[i][1]) || 0
+  }));
+  state.reversed = (rec.rev || []).map(v => !!v);
+  while (state.reversed.length < 7) state.reversed.push(false);
+  state.ringStart = Number(rec.ring && rec.ring[0]) || 0;
+  state.ringDir = Number(rec.ring && rec.ring[1]) === -1 ? -1 : 1;
+  state.seedHex = rec.seed || '';
+  state.hash8 = rec.code || '';
+  state.src = rec.src || '';
+  state.round = rec.round || null;
+
+  $('#s-intro').hidden = true;
+  goStage();
+}
+tryRestoreFromHash();
 </script>
 </body>
 </html>
