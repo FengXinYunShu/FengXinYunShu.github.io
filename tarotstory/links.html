@@ -162,6 +162,9 @@ h1{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:17px
 
   function onClick(el) {
     var url = base + el.dataset.url;
+    /* 文件名里有 (Ace) (Page) 这类括号，裸着放进 Markdown 的 ![](...)
+       会在第一个 ) 处提前截断。转成 %28 %29 两个字符，链接照样能打开。 */
+    url = url.replace(/\(/g, '%28').replace(/\)/g, '%29');
     var label = el.dataset.label || '';
     copy(url).then(function (ok) {
       if (ok) {
