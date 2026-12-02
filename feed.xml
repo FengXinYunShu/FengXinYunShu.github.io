@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-01T22:52:53+08:00</updated>
+  <updated>2026-12-02T12:51:34+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>修行的执念</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/783c155175.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/783c155175.html</id>
+    <updated>2026-12-02T12:51:34+08:00</updated>
+    <category term="佛法/随记"/>
+    <summary>一个人可以在前者上取得相当大的成就，而在后者上仍然存在根本性的障碍。 人问： 这一点是我想展开说的。 因为我们预设了一个究竟解脱。 但假设我们站在究竟解脱的角度，如同佛陀看着至亲陷于无明，它知道这里有它的因缘。 而一个奉戒修行一生的人，佛陀</summary>
+  </entry>
   <entry>
     <title>Vol4.七牌阵.002，颠倒</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/fb6540d237.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-15T16:20:31+08:00</updated>
     <category term="作品/自动续费失败Vol2"/>
     <summary>医生们站在阳台上，从阳台向外看，是对面楼蓝灰色的墙壁。 空气中隐约有飞行器的声音。在安静的房间里，他们还能听到老机箱发出的不间断的、忽强忽弱的风扇呼呼声。他们不太记得自己为什么出现在这里。他们来到这里，一定是有人打了急救电话，但这个房间里没</summary>
-  </entry>
-  <entry>
-    <title>Vol2.023，归处</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/3442e46b25.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/3442e46b25.html</id>
-    <updated>2026-11-14T23:32:26+08:00</updated>
-    <category term="作品/自动续费失败Vol2"/>
-    <summary>尚尔把坐在地板上，握着伊里拉失去温度的手，等着救护车到来。 伊里拉的手在变轻，有塑料的质感。尚尔把以为自己的感知系统出现故障了。他的感觉系统常常出一些小故障，有时候他吃热的米饭，嘴里会有一些有温度的鹅卵石的感觉，会把他吓一跳。 这一次他也被</summary>
   </entry>
 </feed>
