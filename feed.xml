@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-02T12:51:34+08:00</updated>
+  <updated>2026-12-03T18:22:09+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>炼金术士的故事</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/d19db58845.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/d19db58845.html</id>
+    <updated>2026-12-03T18:22:09+08:00</updated>
+    <category term="作品/自动续费失败Vol4"/>
+    <summary>sevenfold-AD8941FD-20261203-163225 老先生 我跟着那个每天只知道胡言乱语的老先生学习炼金术。他最常和我说的话就是：“凿得仔细点儿。”，他脾气特别好，每次看见我干活儿，他都说：“孩子，可要当心手。” 他不是很</summary>
+  </entry>
   <entry>
     <title>修行的执念</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/783c155175.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-18T00:05:49+08:00</updated>
     <category term="作品/自动续费失败Vol3"/>
     <summary>我每周都会经过横跨马路的一座老旧的钢筋混凝土石桥，桥墩已经严重破损，生锈的钢筋头露在外面。有时候，我会在钢筋头上看到一整个苹果穿在上面，像是某种欧洲建筑装饰，苹果通常不会停留太久，有时候会被鸟啄食，而大多数情况下，这些苹果会被孩子们用石头从</summary>
-  </entry>
-  <entry>
-    <title>Vol2.024，返程（二）</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/6abaecd0e8.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/6abaecd0e8.html</id>
-    <updated>2026-11-15T16:20:31+08:00</updated>
-    <category term="作品/自动续费失败Vol2"/>
-    <summary>医生们站在阳台上，从阳台向外看，是对面楼蓝灰色的墙壁。 空气中隐约有飞行器的声音。在安静的房间里，他们还能听到老机箱发出的不间断的、忽强忽弱的风扇呼呼声。他们不太记得自己为什么出现在这里。他们来到这里，一定是有人打了急救电话，但这个房间里没</summary>
   </entry>
 </feed>
