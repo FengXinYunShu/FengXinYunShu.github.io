@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-03T18:22:09+08:00</updated>
+  <updated>2026-12-04T20:24:35+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title># 第二次的暗示</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/0a1e04892d.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/0a1e04892d.html</id>
+    <updated>2026-12-04T20:24:35+08:00</updated>
+    <category term="作品/自动续费失败Vol4"/>
+    <summary>sevenfold-9C3324E1-20261204-191450 炼金术士的回忆 那个我称为师父的老头子，如今是一张卡片的男人，我把他的卡片压在一块金币的下面——一个我会忘记的位置。 在我刚走进这个院子，老头子那时候还年轻，并没有他变成</summary>
+  </entry>
   <entry>
     <title>炼金术士的故事</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/d19db58845.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-18T00:06:49+08:00</updated>
     <category term="作品/自动续费失败Vol3"/>
     <summary>我以为自己做了一个梦。 我听到孩子们的吵闹声。 睁开眼睛的时候，阳光照亮了这个遍地灰尘的卧室，我躺在灰尘里。这里空气干燥，我从柜子里拿出的床单散发出陌生的气息，那可能和前一个主人的气味有关，也可能只是时间和柜子的材料造成的。 有孩子正从窗外</summary>
-  </entry>
-  <entry>
-    <title>Vol3.001，奔跑的孩子</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/18b0002449.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/18b0002449.html</id>
-    <updated>2026-11-18T00:05:49+08:00</updated>
-    <category term="作品/自动续费失败Vol3"/>
-    <summary>我每周都会经过横跨马路的一座老旧的钢筋混凝土石桥，桥墩已经严重破损，生锈的钢筋头露在外面。有时候，我会在钢筋头上看到一整个苹果穿在上面，像是某种欧洲建筑装饰，苹果通常不会停留太久，有时候会被鸟啄食，而大多数情况下，这些苹果会被孩子们用石头从</summary>
   </entry>
 </feed>
