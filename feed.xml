@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-06T06:56:25+08:00</updated>
+  <updated>2026-12-06T23:09:31+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>颠倒</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/9b5802b909.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/9b5802b909.html</id>
+    <updated>2026-12-06T23:09:31+08:00</updated>
+    <category term="作品/自动续费失败Vol4"/>
+    <summary>sevenfold-31660C07-20261206-195429.jpg 咔嗒，咔嗒，咔嗒…… 这声音连续不断跳进我的耳朵里，我感觉世界也变成一块一块的。我正在凿我的金币。转眼间，我已经老了。随着生命老去，我看到的颜色越来越少，听到的声</summary>
+  </entry>
   <entry>
     <title>大乘的“大”</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/45630af0fa.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-20T18:29:01+08:00</updated>
     <category term="作品/自动续费失败Vol3"/>
     <summary>三个孩子里，最让我好奇的，是看起来体重最大的那个，当他们同时出现时，他喘气的声音盖过了另两个孩子。那声音让人不安，仿佛他的呼吸道里有一些破破烂烂的碎块和粘液，我猜他们都能听到那个声音，但没有一个感到不安。 我说的是，没有一个人感到不安。三个</summary>
-  </entry>
-  <entry>
-    <title>跟踪者</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/84b03968e6.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/84b03968e6.html</id>
-    <updated>2026-11-19T00:09:20+08:00</updated>
-    <category term="作品/自动续费失败Vol3"/>
-    <summary>我不是他们的父亲，我是被他们保护的人类。他们保护我，我也保护他们，我不知道这算不算是一种自私。 这里不只一次有外来的人类来访，孩子们从来不惧怕他们，不伤害他们，他们只有好奇，他们会花很长时间去看一个陌生人，陌生人因为恐惧而逃跑，陌生人因为恐</summary>
   </entry>
 </feed>
