@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-08T17:54:56+08:00</updated>
+  <updated>2026-12-08T18:17:57+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol4.七牌阵.008，恶魔之力</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/3a3d63473c.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/3a3d63473c.html</id>
+    <updated>2026-12-08T18:17:57+08:00</updated>
+    <category term="作品/自动续费失败Vol4"/>
+    <summary>sevenfold-514C9242-20261208-165454.jpg 身为一个炼金术士，我们都是与恶魔做过交易的“人”。我们徒有人的形体，除此之外，我们与人的交集，就只有当我们与人相遇时，会使用人的语言。 恶魔与任何人交易，人们通常</summary>
+  </entry>
   <entry>
     <title>Vol4.七牌阵.007，狭路相逢</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/d2405c9674.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-22T23:07:16+08:00</updated>
     <category term="作品/自动续费失败Vol3"/>
     <summary>当我决定在我的房子里制作火炉，第二天早上，我的心情变得特别好，我感觉自己可以做很多事，有很多力量。我甚至不惜从床下的旧箱子里抓出一把坚果慢慢地嚼着。 我不能吃太多，我可以吃十个，慢慢享受这十个坚果给我带来的幸福。我相信今天还有时间可以去采集</summary>
-  </entry>
-  <entry>
-    <title>“空”与“无住”在接受上的误区</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/15d8de0cfa.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/15d8de0cfa.html</id>
-    <updated>2026-11-22T09:49:23+08:00</updated>
-    <category term="佛法/随记"/>
-    <summary>以下是几条笔记，表述并不能说很严谨，只是大体记录思路。 1 这里就和道生一 一生二二生三 三生万物一样，般若智落在道生一这个“生”上，这个生和后面一生二二生三三生万物的“生”不是一种东西。 第一个生是无碍，因为无碍无本，所以自然万物生生不息</summary>
   </entry>
 </feed>
