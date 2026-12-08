@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-07T18:30:26+08:00</updated>
+  <updated>2026-12-08T17:54:56+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol4.七牌阵.007，狭路相逢</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/d2405c9674.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/d2405c9674.html</id>
+    <updated>2026-12-08T17:54:56+08:00</updated>
+    <category term="作品/自动续费失败Vol4"/>
+    <summary>sevenfold-06E5CDF2-20261207-231101.jpg 如前所述，这一组故事的所有情节，都是根据完全随机的，每天一次抽取的7张牌临时编造的。我不能因为故事编不下去而重新抽牌，必须硬着头皮编下去。这不是什么好玩的事，我需</summary>
+  </entry>
   <entry>
     <title>大乘与“小乘”</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/0455b45c4f.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-22T09:49:23+08:00</updated>
     <category term="佛法/随记"/>
     <summary>以下是几条笔记，表述并不能说很严谨，只是大体记录思路。 1 这里就和道生一 一生二二生三 三生万物一样，般若智落在道生一这个“生”上，这个生和后面一生二二生三三生万物的“生”不是一种东西。 第一个生是无碍，因为无碍无本，所以自然万物生生不息</summary>
-  </entry>
-  <entry>
-    <title>Vol3.004，胖小子</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/10496a5bf5.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/10496a5bf5.html</id>
-    <updated>2026-11-21T18:03:20+08:00</updated>
-    <category term="作品/自动续费失败Vol3"/>
-    <summary>胖小子站在我面前时，和以前有一些不一样，他的样子让我的心剧烈跳动。心跳伴随着强烈的耳鸣。在没有面罩的屏蔽下，胖小子的呼吸声有着更为清晰的层次。听起来并不像是一种呼吸，而是同时有四五个或者更多的人或者什么东西在呼吸。一个微弱的呼吸会忽然增强，</summary>
   </entry>
 </feed>
