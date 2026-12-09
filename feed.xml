@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-08T18:17:57+08:00</updated>
+  <updated>2026-12-10T07:48:49+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol4.七牌阵.009，4的4次方</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/0a0035b8c9.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/0a0035b8c9.html</id>
+    <updated>2026-12-10T07:48:49+08:00</updated>
+    <category term="作品/自动续费失败Vol4"/>
+    <summary>sevenfold-F2DF6558-20261209-231927 在这座大楼里，住着一群清闲无事的打工人。他们曾经投资过一个一本万利的项目，竟然一夜之间赚到了几千万，于是他们决定把赚到的钱全部买成了股票。好巧不巧，他们的股票翻了十倍，他</summary>
+  </entry>
   <entry>
     <title>Vol4.七牌阵.008，恶魔之力</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/3a3d63473c.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-23T08:49:08+08:00</updated>
     <category term="AI对话"/>
     <summary>问：电影中拍摄冷色调带有灰白感海面全景 景中没有海岸和其他元素 浪普通，这种画面要传达的信息是什么 AI答： 这种画面在电影视听语言中属于典型的“极简空间空镜”。去掉海岸线、船只、飞鸟或人物，只留下冷灰白色的海面与平缓起伏的浪花，本质上是在</summary>
-  </entry>
-  <entry>
-    <title>Vol3.005，火炉</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/d51d877733.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/d51d877733.html</id>
-    <updated>2026-11-22T23:07:16+08:00</updated>
-    <category term="作品/自动续费失败Vol3"/>
-    <summary>当我决定在我的房子里制作火炉，第二天早上，我的心情变得特别好，我感觉自己可以做很多事，有很多力量。我甚至不惜从床下的旧箱子里抓出一把坚果慢慢地嚼着。 我不能吃太多，我可以吃十个，慢慢享受这十个坚果给我带来的幸福。我相信今天还有时间可以去采集</summary>
   </entry>
 </feed>
