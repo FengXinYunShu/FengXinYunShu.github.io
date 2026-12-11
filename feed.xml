@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-10T07:48:49+08:00</updated>
+  <updated>2026-12-11T08:58:20+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>唯识与金刚</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/587cab590b.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/587cab590b.html</id>
+    <updated>2026-12-11T08:58:20+08:00</updated>
+    <category term="佛法/随记"/>
+    <summary>如果要梳理清楚这个事，就必须首先承认识也是依他起，一个有依他起思想的人，也是存在于依他起的境界中，以这样的认识，在这个世界中就没有可以执取的真实，而这个真实，就是以此为依据“筏”，可以在这个虚妄世界中获得一种圆融。这就是佛法之智的真实。这和</summary>
+  </entry>
   <entry>
     <title>Vol4.七牌阵.009，4的4次方</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/0a0035b8c9.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-23T17:26:28+08:00</updated>
     <category term="佛法/随记"/>
     <summary>菩萨于法，应无所住，行于布施，所谓不住色布施，不住声香味触法布施。 若菩萨不住相布施，其福德不可思量。 这个如果从因果上说，就是在因上抓取，在果上放手。 因为你如果在乎我布施了多少，利益了多少众生，那就是在果上抓取。 因为你做了就是做了，你</summary>
-  </entry>
-  <entry>
-    <title>平静的海</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/d37454866c.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/d37454866c.html</id>
-    <updated>2026-11-23T08:49:08+08:00</updated>
-    <category term="AI对话"/>
-    <summary>问：电影中拍摄冷色调带有灰白感海面全景 景中没有海岸和其他元素 浪普通，这种画面要传达的信息是什么 AI答： 这种画面在电影视听语言中属于典型的“极简空间空镜”。去掉海岸线、船只、飞鸟或人物，只留下冷灰白色的海面与平缓起伏的浪花，本质上是在</summary>
   </entry>
 </feed>
