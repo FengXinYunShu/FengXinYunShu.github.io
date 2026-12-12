@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-12T16:05:57+08:00</updated>
+  <updated>2026-12-13T00:12:49+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>佛法是哪种终极真理</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/0650b00973.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/0650b00973.html</id>
+    <updated>2026-12-13T00:12:49+08:00</updated>
+    <category term="佛法/随记"/>
+    <summary>“终极本质”这种东西，我觉得和佛法的气质和相悖的。 基督教信仰者会信一个神，神按自己的形象造了人。 我们跳出基督信仰，只谈创世神信仰，那就有一种可能：神造了一种宇宙，又造了另一种宇宙。A宇宙的生命放到B宇宙中，则什么都不是。 但A宇宙有一种</summary>
+  </entry>
   <entry>
     <title>Vol4.七牌阵.011，塔</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/2c15e2e4ae.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-26T19:14:07+08:00</updated>
     <category term="作品/自动续费失败Vol3"/>
     <summary>参加这次研讨会的并不完全是人工智能领域的专家，有一些专家有哲学和人类学背景，还有的是网络征集到的热心参与者。 和公司的预期相似（实际上是与公司使用的人工智能的预计相似），网络征集来的参与者，虽然明确被告知在实验环境中参与“荒野求生”的是智能</summary>
-  </entry>
-  <entry>
-    <title>Vol3.006，同行</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/6b848ccf50.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/6b848ccf50.html</id>
-    <updated>2026-11-23T23:04:07+08:00</updated>
-    <category term="作品/自动续费失败Vol3"/>
-    <summary>我出发时能带上的“行囊”，是我在附近能找到的一些陈旧的布片，正如我曾经设想的。林中人搜刮了能够搜刮的一切，如果有什么是他不能带走的，他会就地销毁那些东西。这个过程可能极为漫长，可能从人群从这座旧城迁走那一天就开始了。 我不知道林中人为什么没</summary>
   </entry>
 </feed>
