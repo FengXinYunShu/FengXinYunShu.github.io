@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-11T08:58:20+08:00</updated>
+  <updated>2026-12-12T16:05:57+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol4.七牌阵.011，塔</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/2c15e2e4ae.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/2c15e2e4ae.html</id>
+    <updated>2026-12-12T16:05:57+08:00</updated>
+    <category term="作品/自动续费失败Vol4"/>
+    <summary>sevenfold-65C35106-20261212-141819 三个人正在嘲笑朱红莲像那只外表奇怪的鸟儿，朱红莲看起来也真的生气了。这时便利店里的灯光闪了一个，有一瞬间，整个空间完全黑了下来，一些设备因为有短暂的断电保护，还在发出亮光</summary>
+  </entry>
   <entry>
     <title>唯识与金刚</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/587cab590b.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-23T23:04:07+08:00</updated>
     <category term="作品/自动续费失败Vol3"/>
     <summary>我出发时能带上的“行囊”，是我在附近能找到的一些陈旧的布片，正如我曾经设想的。林中人搜刮了能够搜刮的一切，如果有什么是他不能带走的，他会就地销毁那些东西。这个过程可能极为漫长，可能从人群从这座旧城迁走那一天就开始了。 我不知道林中人为什么没</summary>
-  </entry>
-  <entry>
-    <title>金刚经中的因果观（三至六品读经笔记）</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/c74eeedbe3.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/c74eeedbe3.html</id>
-    <updated>2026-11-23T17:26:28+08:00</updated>
-    <category term="佛法/随记"/>
-    <summary>菩萨于法，应无所住，行于布施，所谓不住色布施，不住声香味触法布施。 若菩萨不住相布施，其福德不可思量。 这个如果从因果上说，就是在因上抓取，在果上放手。 因为你如果在乎我布施了多少，利益了多少众生，那就是在果上抓取。 因为你做了就是做了，你</summary>
   </entry>
 </feed>
