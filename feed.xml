@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-13T00:12:49+08:00</updated>
+  <updated>2026-12-13T10:13:53+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>佛法的确定性</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/1f58d2226f.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/1f58d2226f.html</id>
+    <updated>2026-12-13T10:13:53+08:00</updated>
+    <category term="佛法/随记"/>
+    <summary>我觉得佛陀对“可把握可描述”范围中的事，是有确定态度的。 他承认如须弥山一样的“大身”就是大身，而不说：“那可不一定，没有所谓大小之别，也许在某种情况下，他是小身。” 这和庄子不一样。 ===== 另一件事，金刚经虽然用的是极夸张的大词，但</summary>
+  </entry>
   <entry>
     <title>佛法是哪种终极真理</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/0650b00973.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-26T20:16:43+08:00</updated>
     <category term="作品/自动续费失败Vol3"/>
     <summary>“激烈客”在复述张卡谷的观点时，稍微冷静了一些。如果说冷静这个词有含义的话，它并不是字面所呈现的，似乎有某种情绪的作用，事实上，张卡谷只是无法用激动的言辞复述张尗谹的发言。但在近乎平和的描述后。大家注意到，“张卡谷”的脸色开始变得不那么好看</summary>
-  </entry>
-  <entry>
-    <title>研讨会（二）</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/27e9337494.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/27e9337494.html</id>
-    <updated>2026-11-26T19:14:07+08:00</updated>
-    <category term="作品/自动续费失败Vol3"/>
-    <summary>参加这次研讨会的并不完全是人工智能领域的专家，有一些专家有哲学和人类学背景，还有的是网络征集到的热心参与者。 和公司的预期相似（实际上是与公司使用的人工智能的预计相似），网络征集来的参与者，虽然明确被告知在实验环境中参与“荒野求生”的是智能</summary>
   </entry>
 </feed>
