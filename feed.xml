@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-13T10:13:53+08:00</updated>
+  <updated>2026-12-13T15:38:25+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol4.七牌阵.012，风的信号</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/abc5b66d4a.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/abc5b66d4a.html</id>
+    <updated>2026-12-13T15:38:25+08:00</updated>
+    <category term="作品/自动续费失败Vol4"/>
+    <summary>sevenfold-81BD490D-20261213-075334 张北望慢慢恢复了平净，他回到柜台后面，店里没有人，他没有立即转过身，而是面对墙壁站着。那面墙壁也是冷蓝色的，上方一个巨大的摄像头，好像某种复眼，凝视着整个便利店。 “欢迎</summary>
+  </entry>
   <entry>
     <title>佛法的确定性</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/1f58d2226f.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-26T20:24:02+08:00</updated>
     <category term="作品/自动续费失败Vol3"/>
     <summary>天色完全黑下来，我还没有走到那个黑点坠落的地方。我有可能走错了方向，有可能早已经超过了那个黑点，有可能还有很长一段距离。在这场计划之外的跋涉中，我把第二天的食物都消耗掉了，这一路上没有发现可以饮用的水源。我很有可能在饿死之前，因为脱水陷入昏</summary>
-  </entry>
-  <entry>
-    <title>研讨会（三）</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/cf58fe57e3.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/cf58fe57e3.html</id>
-    <updated>2026-11-26T20:16:43+08:00</updated>
-    <category term="作品/自动续费失败Vol3"/>
-    <summary>“激烈客”在复述张卡谷的观点时，稍微冷静了一些。如果说冷静这个词有含义的话，它并不是字面所呈现的，似乎有某种情绪的作用，事实上，张卡谷只是无法用激动的言辞复述张尗谹的发言。但在近乎平和的描述后。大家注意到，“张卡谷”的脸色开始变得不那么好看</summary>
   </entry>
 </feed>
