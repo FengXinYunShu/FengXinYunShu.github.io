@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-13T15:38:25+08:00</updated>
+  <updated>2026-12-14T23:51:58+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol4.七牌阵.013，梦的前兆</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/8dee7c803b.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/8dee7c803b.html</id>
+    <updated>2026-12-14T23:51:58+08:00</updated>
+    <category term="作品/自动续费失败Vol4"/>
+    <summary>sevenfold-1C6F4EB1-20261214-223252.jpg 张北望昏沉地吃过早餐，趴到床上准备睡觉，他看到眼前有明亮而杂乱的金星疯狂跳动。那些小星星忽远忽近，当他们快速退去时，一些看不清的形象在眼前出现，当他想要看清那个形</summary>
+  </entry>
   <entry>
     <title>Vol4.七牌阵.012，风的信号</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/abc5b66d4a.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-28T00:23:19+08:00</updated>
     <category term="作品/自动续费失败Vol3"/>
     <summary>Vol3，从字数上说，可以说是中篇小说，但如果从形式或内容情节来说，它大体上属于头脑风暴，连大纲都算不上。 和网络小说家（据称他们中的佼佼者，每个字的售价最多达到50元）通过AI生成故事，并在后期删掉AI提示词并上传、出版作品相比，我在写这</summary>
-  </entry>
-  <entry>
-    <title>研讨会</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/b336f2f3c4.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/b336f2f3c4.html</id>
-    <updated>2026-11-26T20:24:02+08:00</updated>
-    <category term="作品/自动续费失败Vol3"/>
-    <summary>天色完全黑下来，我还没有走到那个黑点坠落的地方。我有可能走错了方向，有可能早已经超过了那个黑点，有可能还有很长一段距离。在这场计划之外的跋涉中，我把第二天的食物都消耗掉了，这一路上没有发现可以饮用的水源。我很有可能在饿死之前，因为脱水陷入昏</summary>
   </entry>
 </feed>
