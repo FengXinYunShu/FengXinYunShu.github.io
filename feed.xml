@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-14T23:51:58+08:00</updated>
+  <updated>2026-12-15T20:14:24+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>信仰佛陀，首先认识真实的佛陀</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/d4dcf0c153.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/d4dcf0c153.html</id>
+    <updated>2026-12-15T20:14:24+08:00</updated>
+    <category term="佛法/随记"/>
+    <summary>看到这样的佛陀，你可以从他身上学到破除一切不切实际的迷信，同时，不要将自己视为一个正在救助众生的贤友或菩萨（这也是《金刚经》的告诫）。你将真实地面对自己的贪嗔痴，面对那些你完全不知道为什么生起的不适，似乎一切道理都通透地指向它不应该发生，但</summary>
+  </entry>
   <entry>
     <title>Vol4.七牌阵.013，梦的前兆</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/8dee7c803b.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-28T14:00:36+08:00</updated>
     <category term="佛法/随记"/>
     <summary>笔记： 这个系统里，是有阿赖耶识的。这个理论并不是常见，而是说了一个相续的事实。在这个事实里的确无我，但就像一棵树上长一样的树叶，一条河源头投毒，下游也有毒，又比如，河的源头生鱼，下游也生鱼。“我”就是从阿赖耶识这条河上长出来的“鱼”，上游</summary>
-  </entry>
-  <entry>
-    <title>Vol3.后记，反AI写作习惯的养成</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/87e073a3eb.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/87e073a3eb.html</id>
-    <updated>2026-11-28T00:23:19+08:00</updated>
-    <category term="作品/自动续费失败Vol3"/>
-    <summary>Vol3，从字数上说，可以说是中篇小说，但如果从形式或内容情节来说，它大体上属于头脑风暴，连大纲都算不上。 和网络小说家（据称他们中的佼佼者，每个字的售价最多达到50元）通过AI生成故事，并在后期删掉AI提示词并上传、出版作品相比，我在写这</summary>
   </entry>
 </feed>
