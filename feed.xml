@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-15T20:14:24+08:00</updated>
+  <updated>2026-12-15T23:58:12+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>塔罗牌故事的预言性质</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/2ef99c5b68.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/2ef99c5b68.html</id>
+    <updated>2026-12-15T23:58:12+08:00</updated>
+    <category term="作品/自动续费失败Vol4"/>
+    <summary>为了写这组故事，我让AI专门给我设计了一个抽牌系统。这个系统的图片资源，来自wikipedia提供的韦特牌图片，这些图片的清晰度很高。前面说过，我自己也有这样一套牌，但我不舍得用，于是让AI把wikipedia上网友提供的全副78牌编了一组</summary>
+  </entry>
   <entry>
     <title>信仰佛陀，首先认识真实的佛陀</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/d4dcf0c153.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-11-30T00:29:00+08:00</updated>
     <category term="作品/自动续费失败Vol4"/>
     <summary>——在这个世界上，觉得安全的路，你又怎么能确定它真的安全？ 这是故事的开始。 七牌阵·45248D20 选择。 我必须做出一个选择。那首先吸引我的，是最清晰的一颗头颅，她高傲地表达着拒绝，又或者是一个有故事但不愿说出口的人。我隐约意识到，没</summary>
-  </entry>
-  <entry>
-    <title>说“无我”的人无我了吗</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/bc0f6b5e39.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/bc0f6b5e39.html</id>
-    <updated>2026-11-28T14:00:36+08:00</updated>
-    <category term="佛法/随记"/>
-    <summary>笔记： 这个系统里，是有阿赖耶识的。这个理论并不是常见，而是说了一个相续的事实。在这个事实里的确无我，但就像一棵树上长一样的树叶，一条河源头投毒，下游也有毒，又比如，河的源头生鱼，下游也生鱼。“我”就是从阿赖耶识这条河上长出来的“鱼”，上游</summary>
   </entry>
 </feed>
