@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-15T23:58:12+08:00</updated>
+  <updated>2026-12-17T09:59:00+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol5.赛博僧团.001，贝拉星的男人</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/59b4e8d3cb.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/59b4e8d3cb.html</id>
+    <updated>2026-12-17T09:59:00+08:00</updated>
+    <category term="作品/自动续费失败Vol5"/>
+    <summary>已存快照：2612162309。 贝拉星球被称为星暗之星，这里没有光源，人们靠触觉、听觉、嗅觉、味觉交流信息。他们的眼睛一直睁着，每过几十秒，他们需要眨一下眼，以缓解眼部的干涩。生在贝拉星的人完全没有发展起视觉，于是当他们来到有光线的星球，</summary>
+  </entry>
   <entry>
     <title>塔罗牌故事的预言性质</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/2ef99c5b68.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-01T22:50:45+08:00</updated>
     <category term="作品/自动续费失败Vol4"/>
     <summary>不死骑士 17E1D427 “手执宝剑的人，将手中无剑的人，刺倒在地。” 我耳中响起了这样一句没有韵律，没有来由的话。我看到那左手擎着猎鹰的贵妇时，依稀明白了为什么我只看到她的冷漠。她的高傲的脸向来如此。在我记忆中如此，在我遗忘而再次相遇时</summary>
-  </entry>
-  <entry>
-    <title>Vol4.七牌阵.001</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/a094553013.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/a094553013.html</id>
-    <updated>2026-11-30T00:29:00+08:00</updated>
-    <category term="作品/自动续费失败Vol4"/>
-    <summary>——在这个世界上，觉得安全的路，你又怎么能确定它真的安全？ 这是故事的开始。 七牌阵·45248D20 选择。 我必须做出一个选择。那首先吸引我的，是最清晰的一颗头颅，她高傲地表达着拒绝，又或者是一个有故事但不愿说出口的人。我隐约意识到，没</summary>
   </entry>
 </feed>
