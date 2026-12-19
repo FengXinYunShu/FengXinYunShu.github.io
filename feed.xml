@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-18T18:19:42+08:00</updated>
+  <updated>2026-12-19T18:56:46+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol.赛博僧团.003，静音</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/00994c3ec8.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/00994c3ec8.html</id>
+    <updated>2026-12-19T18:56:46+08:00</updated>
+    <category term="作品/自动续费失败Vol5"/>
+    <summary>已存快照：2612191542。 男人这一觉睡了很长时间，他在雨中醒来。 雨水哩哩啦啦地落在地上，地上已经有了一层水，他浸在水里。他在地上打了几个滚，他知道地面很干净。如果地面是脏的，也很安全——贝拉星没有致病病毒和细菌。 贝拉星的雨水，是</summary>
+  </entry>
   <entry>
     <title>Vol.赛博僧团.002，食堂的方向</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/d9a594703a.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-02T12:51:34+08:00</updated>
     <category term="佛法/随记"/>
     <summary>一个人可以在前者上取得相当大的成就，而在后者上仍然存在根本性的障碍。 人问： 这一点是我想展开说的。 因为我们预设了一个究竟解脱。 但假设我们站在究竟解脱的角度，如同佛陀看着至亲陷于无明，它知道这里有它的因缘。 而一个奉戒修行一生的人，佛陀</summary>
-  </entry>
-  <entry>
-    <title>Vol4.七牌阵.002，颠倒</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/fb6540d237.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/fb6540d237.html</id>
-    <updated>2026-12-01T22:52:53+08:00</updated>
-    <category term="作品/自动续费失败Vol4"/>
-    <summary>sevenfold-BC698EAF-20261130-130842 复活 当冒险者被十柄宝剑刺穿在地，世界发生了一种模糊的变形。这源于世界对死亡的拒绝，尤其是主角的死亡。 宝剑八 其中两柄刺中要害的宝剑变成了一道白色的绳索。这并非是绝无可</summary>
   </entry>
 </feed>
