@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-19T18:56:46+08:00</updated>
+  <updated>2026-12-20T21:23:44+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol.赛博僧团.004，歌声</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/54c68ca7a3.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/54c68ca7a3.html</id>
+    <updated>2026-12-20T21:23:44+08:00</updated>
+    <category term="作品/自动续费失败Vol5"/>
+    <summary>已存快照：2612201931 耳鸣变得强烈时，说明他附近没有人群。人群阶段性地出现在他的周围，相对于人群，单独和三三两两的人会从他身边走过。当有人从不远的地方路过时，他会本能地、坦然地向有声音的方向看去，并站立不动。无论他是否闭上眼睛，听</summary>
+  </entry>
   <entry>
     <title>Vol.赛博僧团.003，静音</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/00994c3ec8.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-03T18:22:09+08:00</updated>
     <category term="作品/自动续费失败Vol4"/>
     <summary>sevenfold-AD8941FD-20261203-163225 老先生 我跟着那个每天只知道胡言乱语的老先生学习炼金术。他最常和我说的话就是：“凿得仔细点儿。”，他脾气特别好，每次看见我干活儿，他都说：“孩子，可要当心手。” 他不是很</summary>
-  </entry>
-  <entry>
-    <title>修行的执念</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/783c155175.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/783c155175.html</id>
-    <updated>2026-12-02T12:51:34+08:00</updated>
-    <category term="佛法/随记"/>
-    <summary>一个人可以在前者上取得相当大的成就，而在后者上仍然存在根本性的障碍。 人问： 这一点是我想展开说的。 因为我们预设了一个究竟解脱。 但假设我们站在究竟解脱的角度，如同佛陀看着至亲陷于无明，它知道这里有它的因缘。 而一个奉戒修行一生的人，佛陀</summary>
   </entry>
 </feed>
