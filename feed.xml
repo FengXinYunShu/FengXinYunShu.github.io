@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-20T21:23:44+08:00</updated>
+  <updated>2026-12-21T23:49:11+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol.赛博僧团.005，排泄</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/f0f43cbb58.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/f0f43cbb58.html</id>
+    <updated>2026-12-21T23:49:11+08:00</updated>
+    <category term="作品/自动续费失败Vol5"/>
+    <summary>已存快照：2612212138 男人刻意让自己的行走路线无法确定，这使得他吃饭的时间变得不太规律，有一天他连续走了一整天，也没有遇到一个吃饭点。他感到有些惊恐，就改变了走路的策略，不在几百步后随机转圈，这样他又走了半天，闻到了饭菜味儿。 男</summary>
+  </entry>
   <entry>
     <title>Vol.赛博僧团.004，歌声</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/54c68ca7a3.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-04T20:35:52+08:00</updated>
     <category term="作品/自动续费失败Vol4"/>
     <summary>sevenfold-9C3324E1-20261204-191450 炼金术士的回忆 那个我称为师父的老头子，如今是一张卡片的男人，我把他的卡片压在一块金币的下面——一个我会忘记的位置。 在我刚走进这个院子，老头子那时候还年轻，并没有他变成</summary>
-  </entry>
-  <entry>
-    <title>炼金术士的故事</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/d19db58845.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/d19db58845.html</id>
-    <updated>2026-12-03T18:22:09+08:00</updated>
-    <category term="作品/自动续费失败Vol4"/>
-    <summary>sevenfold-AD8941FD-20261203-163225 老先生 我跟着那个每天只知道胡言乱语的老先生学习炼金术。他最常和我说的话就是：“凿得仔细点儿。”，他脾气特别好，每次看见我干活儿，他都说：“孩子，可要当心手。” 他不是很</summary>
   </entry>
 </feed>
