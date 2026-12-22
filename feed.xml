@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-21T23:49:11+08:00</updated>
+  <updated>2026-12-22T17:19:19+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol5.赛博僧团.006，不远</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/860cf53ed0.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/860cf53ed0.html</id>
+    <updated>2026-12-22T17:19:19+08:00</updated>
+    <category term="作品/自动续费失败Vol5"/>
+    <summary>已存快照：2612221607 男人听到一阵阵的叫好声，他循着声音走过去，走得越近，叫好声越响亮，当声音就在耳边响起的时候，男人下意识地捂了一下耳朵。他们喊叫的声音太大，大到他感到不适，耳膜有些刺痛。 自从来到贝拉星，很少听到这么大的动静。</summary>
+  </entry>
   <entry>
     <title>Vol.赛博僧团.005，排泄</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/f0f43cbb58.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-06T06:56:25+08:00</updated>
     <category term="佛法/随记"/>
     <summary>我是今天听到世尊说五百世前被支解时。发现这里有一个“奇怪”的地方。 忍辱仙人被残害不嗔恨，是因为他没有我相人相众生相寿者相，但是他是怎么做到“无相”的，是怎么“不住”的，实际这个方法没说。 然后又提到，一切佛从此经出。这和心经结尾处是一样的</summary>
-  </entry>
-  <entry>
-    <title>第二次的暗示</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/a7ffec0af5.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/a7ffec0af5.html</id>
-    <updated>2026-12-04T20:35:52+08:00</updated>
-    <category term="作品/自动续费失败Vol4"/>
-    <summary>sevenfold-9C3324E1-20261204-191450 炼金术士的回忆 那个我称为师父的老头子，如今是一张卡片的男人，我把他的卡片压在一块金币的下面——一个我会忘记的位置。 在我刚走进这个院子，老头子那时候还年轻，并没有他变成</summary>
   </entry>
 </feed>
