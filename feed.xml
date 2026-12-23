@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-22T17:19:19+08:00</updated>
+  <updated>2026-12-23T23:53:53+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol5.赛博僧团.007，黄昏</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/c74a5f3c8b.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/c74a5f3c8b.html</id>
+    <updated>2026-12-23T23:53:53+08:00</updated>
+    <category term="作品/自动续费失败Vol5"/>
+    <summary>已存快照：2612232253 贝拉星的黄昏来临时，天空将变成深紫色，世界会被蒙上一层透明的光晕，而所有的贝拉星人都无法看见这些异样的色彩，除了那些不属于贝拉星的工作人员。 所有的贝拉星人，自从他们被安排居住在贝拉星，他们的视神经就被完全破</summary>
+  </entry>
   <entry>
     <title>Vol5.赛博僧团.006，不远</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/860cf53ed0.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-06T23:09:31+08:00</updated>
     <category term="作品/自动续费失败Vol4"/>
     <summary>sevenfold-31660C07-20261206-195429.jpg 咔嗒，咔嗒，咔嗒…… 这声音连续不断跳进我的耳朵里，我感觉世界也变成一块一块的。我正在凿我的金币。转眼间，我已经老了。随着生命老去，我看到的颜色越来越少，听到的声</summary>
-  </entry>
-  <entry>
-    <title>大乘的“大”</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/45630af0fa.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/45630af0fa.html</id>
-    <updated>2026-12-06T06:56:25+08:00</updated>
-    <category term="佛法/随记"/>
-    <summary>我是今天听到世尊说五百世前被支解时。发现这里有一个“奇怪”的地方。 忍辱仙人被残害不嗔恨，是因为他没有我相人相众生相寿者相，但是他是怎么做到“无相”的，是怎么“不住”的，实际这个方法没说。 然后又提到，一切佛从此经出。这和心经结尾处是一样的</summary>
   </entry>
 </feed>
