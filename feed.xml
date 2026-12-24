@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-23T23:53:53+08:00</updated>
+  <updated>2026-12-24T23:46:06+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>“赛博僧团”是什么？关于贾木许和阿彼察邦</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/71d35793fa.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/71d35793fa.html</id>
+    <updated>2026-12-24T23:46:06+08:00</updated>
+    <category term="作品/自动续费失败Vol5"/>
+    <summary>这个小故事，和前面所有的故事都一样，是一个人走向更深的自闭的情节。这些故事往往一开始都有一个好像很丰富的可能，但展着叙述进入到一万字左右，就完全进入了越来越彻底的自闭。 出现这种问题的主要原因，是小说的人物，和周围的其他人物是完全绝缘的状态</summary>
+  </entry>
   <entry>
     <title>Vol5.赛博僧团.007，黄昏</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/c74a5f3c8b.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-07T18:30:26+08:00</updated>
     <category term="佛法/随记"/>
     <summary>我现在倾向于认为 大乘是大乘 原始佛教是原始佛教 南传是南传 密教是密教 它们有交集 交集或大或小 但真的不是一种信仰。 我最初想从金刚经里找到符合阿含经教理的具体修行方法，不是说一无所获，但不是重点。大乘的要点不是那方面的具体实践。 都是</summary>
-  </entry>
-  <entry>
-    <title>颠倒</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/9b5802b909.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/9b5802b909.html</id>
-    <updated>2026-12-06T23:09:31+08:00</updated>
-    <category term="作品/自动续费失败Vol4"/>
-    <summary>sevenfold-31660C07-20261206-195429.jpg 咔嗒，咔嗒，咔嗒…… 这声音连续不断跳进我的耳朵里，我感觉世界也变成一块一块的。我正在凿我的金币。转眼间，我已经老了。随着生命老去，我看到的颜色越来越少，听到的声</summary>
   </entry>
 </feed>
