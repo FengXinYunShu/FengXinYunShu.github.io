@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-24T23:46:06+08:00</updated>
+  <updated>2026-12-25T13:54:31+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol6.七牌阵（二）.001，失焦</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/b39f90f70c.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/b39f90f70c.html</id>
+    <updated>2026-12-25T13:54:31+08:00</updated>
+    <category term="作品/自动续费失败Vol6"/>
+    <summary>贝拉星人全体发疯之前，整个星球神经药剂的供给一切如常。人们在呼吸和饮食中摄入足够计量的安慰剂，而多余的摄入作为无害物质排出体外，并伴随人类的体液蒸发，重新回到贝拉星的大气循环中。 药剂的失效原因尚未有定论，更普遍的看法是，药剂不是失效，而是</summary>
+  </entry>
   <entry>
     <title>“赛博僧团”是什么？关于贾木许和阿彼察邦</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/71d35793fa.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-08T17:54:56+08:00</updated>
     <category term="作品/自动续费失败Vol4"/>
     <summary>sevenfold-06E5CDF2-20261207-231101.jpg 如前所述，这一组故事的所有情节，都是根据完全随机的，每天一次抽取的7张牌临时编造的。我不能因为故事编不下去而重新抽牌，必须硬着头皮编下去。这不是什么好玩的事，我需</summary>
-  </entry>
-  <entry>
-    <title>大乘与“小乘”</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/0455b45c4f.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/0455b45c4f.html</id>
-    <updated>2026-12-07T18:30:26+08:00</updated>
-    <category term="佛法/随记"/>
-    <summary>我现在倾向于认为 大乘是大乘 原始佛教是原始佛教 南传是南传 密教是密教 它们有交集 交集或大或小 但真的不是一种信仰。 我最初想从金刚经里找到符合阿含经教理的具体修行方法，不是说一无所获，但不是重点。大乘的要点不是那方面的具体实践。 都是</summary>
   </entry>
 </feed>
