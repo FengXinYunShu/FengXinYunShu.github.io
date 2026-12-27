@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-26T18:41:23+08:00</updated>
+  <updated>2026-12-27T11:49:40+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol6.七牌阵（二）.003，从容</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/948ebd9e05.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/948ebd9e05.html</id>
+    <updated>2026-12-27T11:49:40+08:00</updated>
+    <category term="作品/自动续费失败Vol6"/>
+    <summary>sevenfold-050FE56C-20261227-104241.jpg 魏寰乾还有着清晰的意识，他完全知道自己处于一种接近梦魇的状态。他不得不被迫直视眼前的狂乱的图景，这些图景看似固定而有规律，但随着时间的推进，他看到的画面展现出更复</summary>
+  </entry>
   <entry>
     <title>Vol6.七牌阵（二）.002，调查团内部会议</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/504c75cedf.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-10T07:48:49+08:00</updated>
     <category term="作品/自动续费失败Vol4"/>
     <summary>sevenfold-F2DF6558-20261209-231927 在这座大楼里，住着一群清闲无事的打工人。他们曾经投资过一个一本万利的项目，竟然一夜之间赚到了几千万，于是他们决定把赚到的钱全部买成了股票。好巧不巧，他们的股票翻了十倍，他</summary>
-  </entry>
-  <entry>
-    <title>Vol4.七牌阵.008，恶魔之力</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/3a3d63473c.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/3a3d63473c.html</id>
-    <updated>2026-12-08T18:17:57+08:00</updated>
-    <category term="作品/自动续费失败Vol4"/>
-    <summary>sevenfold-514C9242-20261208-165454.jpg 身为一个炼金术士，我们都是与恶魔做过交易的“人”。我们徒有人的形体，除此之外，我们与人的交集，就只有当我们与人相遇时，会使用人的语言。 恶魔与任何人交易，人们通常</summary>
   </entry>
 </feed>
