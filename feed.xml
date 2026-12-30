@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-30T11:30:21+08:00</updated>
+  <updated>2026-12-31T07:19:00+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol6.七牌阵（二）.006，大悲咒</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/a42a5e52f1.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/a42a5e52f1.html</id>
+    <updated>2026-12-31T07:19:00+08:00</updated>
+    <category term="作品/自动续费失败Vol6"/>
+    <summary>哲学家掏出对讲机，按动了呼叫按键。由于贝拉星的特殊结构，在贝拉星的任何方位按动对讲机，同波段的同伴都能听到呼叫。因此当哲学家发出信号后，会议室里的几个研究员的对讲机一齐响了起来。 最先接听的是调查团的领队。她正在座椅上闭目养神，却困意全无。</summary>
+  </entry>
   <entry>
     <title>Vol6.七牌阵（二）.005，迷路</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/d3f47e71fc.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-13T00:12:49+08:00</updated>
     <category term="佛法/随记"/>
     <summary>“终极本质”这种东西，我觉得和佛法的气质和相悖的。 基督教信仰者会信一个神，神按自己的形象造了人。 我们跳出基督信仰，只谈创世神信仰，那就有一种可能：神造了一种宇宙，又造了另一种宇宙。A宇宙的生命放到B宇宙中，则什么都不是。 但A宇宙有一种</summary>
-  </entry>
-  <entry>
-    <title>Vol4.七牌阵.011，塔</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/2c15e2e4ae.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/2c15e2e4ae.html</id>
-    <updated>2026-12-12T16:05:57+08:00</updated>
-    <category term="作品/自动续费失败Vol4"/>
-    <summary>sevenfold-65C35106-20261212-141819 三个人正在嘲笑朱红莲像那只外表奇怪的鸟儿，朱红莲看起来也真的生气了。这时便利店里的灯光闪了一个，有一瞬间，整个空间完全黑了下来，一些设备因为有短暂的断电保护，还在发出亮光</summary>
   </entry>
 </feed>
