@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-29T08:10:42+08:00</updated>
+  <updated>2026-12-30T11:30:21+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>Vol6.七牌阵（二）.005，迷路</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/d3f47e71fc.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/d3f47e71fc.html</id>
+    <updated>2026-12-30T11:30:21+08:00</updated>
+    <category term="作品/自动续费失败Vol6"/>
+    <summary>贝拉星是一颗瘦小的人造星，其自转速度被设定为与地球同步，这保证了贝拉星上的工作人员有着和地球人一样的作息习惯，而因其体积的局限，这里的夜晚无法达到足够的黑暗，再加上极度的潮湿，初来贝拉星的调查团成员几乎没有办法进入睡眠，由于在地球生活的某种</summary>
+  </entry>
   <entry>
     <title>Vol6.七牌阵（二）.004，时光倒流</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/695e1d2cdd.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-12T16:05:57+08:00</updated>
     <category term="作品/自动续费失败Vol4"/>
     <summary>sevenfold-65C35106-20261212-141819 三个人正在嘲笑朱红莲像那只外表奇怪的鸟儿，朱红莲看起来也真的生气了。这时便利店里的灯光闪了一个，有一瞬间，整个空间完全黑了下来，一些设备因为有短暂的断电保护，还在发出亮光</summary>
-  </entry>
-  <entry>
-    <title>唯识与金刚</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/587cab590b.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/587cab590b.html</id>
-    <updated>2026-12-11T08:58:20+08:00</updated>
-    <category term="佛法/随记"/>
-    <summary>如果要梳理清楚这个事，就必须首先承认识也是依他起，一个有依他起思想的人，也是存在于依他起的境界中，以这样的认识，在这个世界中就没有可以执取的真实，而这个真实，就是以此为依据“筏”，可以在这个虚妄世界中获得一种圆融。这就是佛法之智的真实。这和</summary>
   </entry>
 </feed>
