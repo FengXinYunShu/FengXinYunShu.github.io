@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2026-12-31T16:57:32+08:00</updated>
+  <updated>2027-01-02T07:20:13+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>新一年要写什么，走出舒适区的第一步</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/f1bf144ec5.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/f1bf144ec5.html</id>
+    <updated>2027-01-02T07:20:13+08:00</updated>
+    <category term="作品/自动续费失败Vol6"/>
+    <summary>几个月前，决定开始每天两千字的写作练习。对于这个练习，没有制定任何的目标和规则，除了每天写两千多字。 但写的过程中，又给自己制定了一些小的目标。 有一天在短视频上刷到作家陆源的讲课片段，他说他有一千种用词造句的规则，这都是他给自己制定的规则</summary>
+  </entry>
   <entry>
     <title>Vol6.七牌阵（二）.007，殃金咒</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/4c122f4e0b.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-13T15:38:25+08:00</updated>
     <category term="作品/自动续费失败Vol4"/>
     <summary>sevenfold-81BD490D-20261213-075334 张北望慢慢恢复了平净，他回到柜台后面，店里没有人，他没有立即转过身，而是面对墙壁站着。那面墙壁也是冷蓝色的，上方一个巨大的摄像头，好像某种复眼，凝视着整个便利店。 “欢迎</summary>
-  </entry>
-  <entry>
-    <title>佛法的确定性</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/1f58d2226f.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/1f58d2226f.html</id>
-    <updated>2026-12-13T10:13:53+08:00</updated>
-    <category term="佛法/随记"/>
-    <summary>我觉得佛陀对“可把握可描述”范围中的事，是有确定态度的。 他承认如须弥山一样的“大身”就是大身，而不说：“那可不一定，没有所谓大小之别，也许在某种情况下，他是小身。” 这和庄子不一样。 ===== 另一件事，金刚经虽然用的是极夸张的大词，但</summary>
   </entry>
 </feed>
