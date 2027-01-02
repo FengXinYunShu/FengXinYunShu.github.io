@@ -2,10 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>风信云书文档库</title>
   <id>https://fengxinyunshu.yahaizi.com/</id>
-  <updated>2027-01-02T07:24:39+08:00</updated>
+  <updated>2027-01-02T07:54:01+08:00</updated>
   <link rel="self" href="https://fengxinyunshu.yahaizi.com/feed.xml"/>
   <link href="https://fengxinyunshu.yahaizi.com/"/>
   <author><name>fengxinyunshu</name></author>
+  <entry>
+    <title>AI诊断书</title>
+    <link href="https://fengxinyunshu.yahaizi.com/p/e1323e606c.html"/>
+    <id>https://fengxinyunshu.yahaizi.com/p/e1323e606c.html</id>
+    <updated>2027-01-02T07:54:01+08:00</updated>
+    <category term="AI对话"/>
+    <summary>可以。这次我不评价文章写得好不好，也不顺着文章作者对自己的描述走。我试着把自己放在一个陌生读者的位置上：假设我完全不认识这个人，不知道他的职业、年龄、教育背景、生活经历，也不知道他写这篇文章的目的，只能通过这篇文字来推断他是一个什么样的人。</summary>
+  </entry>
   <entry>
     <title>新一年要写什么，走出舒适区的第一步</title>
     <link href="https://fengxinyunshu.yahaizi.com/p/7a31eccfa8.html"/>
@@ -157,13 +165,5 @@
     <updated>2026-12-14T23:51:58+08:00</updated>
     <category term="作品/自动续费失败Vol4"/>
     <summary>sevenfold-1C6F4EB1-20261214-223252.jpg 张北望昏沉地吃过早餐，趴到床上准备睡觉，他看到眼前有明亮而杂乱的金星疯狂跳动。那些小星星忽远忽近，当他们快速退去时，一些看不清的形象在眼前出现，当他想要看清那个形</summary>
-  </entry>
-  <entry>
-    <title>Vol4.七牌阵.012，风的信号</title>
-    <link href="https://fengxinyunshu.yahaizi.com/p/abc5b66d4a.html"/>
-    <id>https://fengxinyunshu.yahaizi.com/p/abc5b66d4a.html</id>
-    <updated>2026-12-13T15:38:25+08:00</updated>
-    <category term="作品/自动续费失败Vol4"/>
-    <summary>sevenfold-81BD490D-20261213-075334 张北望慢慢恢复了平净，他回到柜台后面，店里没有人，他没有立即转过身，而是面对墙壁站着。那面墙壁也是冷蓝色的，上方一个巨大的摄像头，好像某种复眼，凝视着整个便利店。 “欢迎</summary>
   </entry>
 </feed>
